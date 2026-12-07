@@ -10,15 +10,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-  <script src="projets.js" defer></script>
-  <script src="script.js" defer></script>
+  <script src="{{ asset('projets.js') }}" defer></script>
+  <script src="{{ asset('script.js') }}" defer></script>
 </head>
 <body>
   <div class="cursor" aria-hidden="true"></div>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
 
   <header class="site-header">
-    <a class="wordmark" href="#accueil" aria-label="Accueil">Dorian<span>©</span></a>
+    <a class="wordmark" href="#accueil" aria-label="Accueil">UP<span>©</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
     <nav id="navigation" class="navigation" aria-label="Navigation principale">
       <a href="#projets">Projets</a>
@@ -35,6 +35,13 @@
       <p class="hero-intro">Je construis des réseaux, des apps et des petits projets qui me ressemblent. Voici ce que j’ai fait jusqu’ici.</p>
       <a class="scroll-cue" href="#projets">Voir mes projets ↓</a>
     </section>
+    <section class="projects" id="projets">
+      <div class="section-head">
+        <p class="eyebrow">Projets</p>
+        <h2>Projets<span class="dot">.</span></h2>
+      </div>
+      <div class="project-grid" id="project-grid"></div>
+    </section>
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
@@ -44,21 +51,23 @@
         <span>Réseaux — Télécoms — Cybersécurité — Développement — </span>
       </div>
     </div>
+    {% set competences = [
+      { titre: "Administrer les réseaux et l'Internet", prefixe: 'ACC11' },
+      { titre: 'Connecter les entreprises et les usagers', prefixe: 'ACC12' },
+      { titre: 'Créer des outils et des applications informatiques pour les R&T', prefixe: 'ACC13' },
+    ] %}
 
-    <section class="projects" id="projets">
-      <div class="section-head">
-        <p class="eyebrow">01 — Compétence</p>
-        <h3>RT1  –  Administrer les réseaux et l'Internet<span class="dot">.</span></h3>
-      </div>
-      <div class="project-grid" id="project-grid"></div>
-      <div class="section-head">
-        <h3>RT2  –  Connecter les entreprises et les usagers</h3>
-      </div>
-      <div class="project-grid" id="project-grid"></div>
-      <div class="section-head">
-        <h3>RT3  –  Créer des outils et des applications informatiques pour les R&T</h3>
-      </div>
-      <div class="project-grid" id="project-grid"></div>
+    <section class="skills" id="competences">
+      <p class="eyebrow">01 — Compétences</p>
+      {% for comp in competences %}
+        <h3 class="ac-title">{{ comp.titre }}</h3>
+        <ul class="ac-list">
+          {% for i in 1..6 %}
+            {% set code = comp.prefixe ~ '.0' ~ i %}
+            <li><a href="{{ path('ac_detail', {slug: code|lower|replace({'.': '-'})}) }}">{{ code }}</a></li>
+          {% endfor %}
+        </ul>
+      {% endfor %}
     </section>
 
     <section class="about" id="apropos">
@@ -66,7 +75,6 @@
       <p class="about-big">Je suis en BUT Réseaux &amp; Télécommunications. Ce qui me plaît, c’est de comprendre comment les choses communiquent, puis d’en faire quelque chose d’utile et de beau.</p>
       <div class="about-cols">
         <p>Je travaille souvent en groupe, et j’aime ça : on apprend plus vite à plusieurs. À côté des cours, je code des apps, je bricole et je creuse les sujets qui m’intriguent, de la moto électrique aux réseaux.</p>
-        <p>Ce portfolio est mon carnet de bord. Tout n’y est pas parfait, mais tout est réel. Si un projet te parle, écris-moi.</p>
       </div>
     </section>
 
@@ -85,7 +93,7 @@
       <form id="contact-form">
         <label for="email">dorianccoupat@gmail.com</label>
         <div class="form-row">
-          <input id="email" name="email" type="email" placeholder="dorianccoupat@gmail.com" required>
+          <input id="email" name="email" type="email" placeholder="ton@email.fr" required>
           <button class="button" type="submit">M’écrire ↗</button>
         </div>
         <p class="form-note" id="form-note" aria-live="polite"></p>

@@ -1,7 +1,7 @@
 :root {
   --bg: #0b132b;
   --fg: #f4d6b0;
-  --muted: #5bc0de;
+  --muted: #f4d6b0;
   --line: #262622;
   --accent: #d97706;
   --font: "Manrope", Arial, sans-serif;
@@ -583,4 +583,65 @@ img {
     animation: none !important;
     transition: none !important;
   }
+}
+/* ---------- Compétences (liste de codes AC) ---------- */
+.ac-title {
+  margin: 56px 0 16px;
+  font-size: clamp(22px, 3vw, 40px);
+  letter-spacing: -0.03em;
+}
+.ac-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ac-list a {
+  display: block;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  font: 500 12px var(--mono);
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.ac-list a:hover,
+.ac-list a:focus-visible {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #000000;
+}
+
+/* ---------- Page détail d'une AC ---------- */
+.ac-page {
+  padding: 140px var(--pad) 80px;
+  max-width: 900px;
+}
+.ac-back {
+  display: inline-block;
+  margin-bottom: 48px;
+  font: 500 12px var(--mono);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.ac-back:hover {
+  color: var(--fg);
+}
+.ac-page h1 {
+  font-size: clamp(36px, 6vw, 90px);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  margin: 0 0 28px;
+  font-weight: 800;
+}
+.ac-desc {
+  max-width: 620px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--muted);
+  white-space: pre-line;
 }
