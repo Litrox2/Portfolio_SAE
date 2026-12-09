@@ -12,11 +12,16 @@
   <a class="skip-link" href="#contenu">Aller au contenu</a>
 
   <header class="site-header">
-    <a class="wordmark" href="#accueil" aria-label="Accueil">Dorian<span>©</span></a>
+    <div class="header-brand">
+      <a class="wordmark" href="#accueil" aria-label="Accueil">Dorian<span>©</span></a>
+      <a class="header-cv" href="#cv">Mon CV <span aria-hidden="true">↘</span></a>
+    </div>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
     <nav id="navigation" class="navigation" aria-label="Navigation principale">
-      <a href="#apropos">À propos</a>
       <a href="#competences">Compétences</a>
+      <a href="#apropos">À propos</a>
+      <a href="#savoir-faire">Savoir-faire</a>
+      <a href="#cv">CV</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -115,8 +120,104 @@
       </ul>
     </section>
 
+    <section class="cv-section" id="cv" aria-labelledby="cv-title">
+      <div class="cv-heading">
+        <div>
+          <p class="eyebrow">04 — Curriculum vitæ</p>
+          <h2 id="cv-title">Mon CV<span class="dot">.</span></h2>
+        </div>
+        <a class="cv-download" href="{{ asset('images/CV_DCC.pdf') }}" target="_blank" rel="noopener">
+          Télécharger le CV en PDF <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <article class="cv-card" aria-label="Curriculum vitæ de Dorian Coupat Capdeville">
+        <header class="cv-profile-header">
+          <img class="cv-portrait" src="{{ asset('images/cv-portrait.png') }}" alt="Portrait de Dorian Coupat Capdeville" loading="lazy">
+          <div>
+            <h3>Dorian Coupat Capdeville</h3>
+            <p>Étudiant en BUT Réseaux &amp; Télécommunications</p>
+          </div>
+        </header>
+
+        <div class="cv-columns">
+          <aside class="cv-sidebar" aria-label="Coordonnées, formation et domaines de travail">
+            <section class="cv-block">
+              <h4>Contact</h4>
+              <ul class="cv-contact-list">
+                <li><a href="tel:+33766237828">+33 7 66 23 78 28</a></li>
+                <li><a href="mailto:dorianccoupat@gmail.com">dorianccoupat@gmail.com</a></li>
+                <li>IUT UJM Roanne</li>
+              </ul>
+            </section>
+            <section class="cv-block">
+              <h4>Formation</h4>
+              <div class="cv-entry">
+                <h5>BUT 1re année</h5>
+                <p>IUT Roanne — Réseaux &amp; Télécommunications</p>
+                <p>2026–2027</p>
+              </div>
+              <div class="cv-entry">
+                <h5>Animateur BAFA</h5>
+                <p>BAFA 1–3 · 2025</p>
+              </div>
+              <div class="cv-entry">
+                <h5>Formateur BAFA</h5>
+                <p>UFCV Bourgogne-Franche-Comté · 2026</p>
+              </div>
+            </section>
+            <section class="cv-block">
+              <h4>Domaines de travail</h4>
+              <ul class="cv-domain-list">
+                <li>Linux</li>
+                <li>Design web</li>
+                <li>Réseaux</li>
+                <li>Télécommunications</li>
+                <li>Programmation</li>
+                <li>Relationnel</li>
+              </ul>
+            </section>
+          </aside>
+
+          <div class="cv-main">
+            <section class="cv-block">
+              <h4>Profil</h4>
+              <p>Étudiant en 1re année de BUT Réseaux et Télécommunications à l’IUT de Roanne, je souhaite intégrer une entreprise en alternance pour ma 2e année. Fort d’une solide formation pratique en infrastructures réseaux (fibre optique, câblage cuivre) et d’une riche expérience de terrain (président de BDE, formateur et animateur BAFA), mon objectif professionnel est de rencontrer de nouvelles personnes pour découvrir de nouveaux horizons de travail, partager des expertises et améliorer continuellement mes compétences techniques et humaines.</p>
+            </section>
+
+            <section class="cv-block">
+              <h4>Expériences</h4>
+              <div class="cv-entry">
+                <h5>Président du Bureau des Étudiants</h5>
+                <p class="cv-entry-meta">2026 · IUT de Roanne — Département Réseaux &amp; Télécoms</p>
+                <p>Pilotage de l’association étudiante et coordination d’une équipe de membres actifs. Organisation d’événements d’intégration, de soirées et d’activités sportives pour une promotion d’environ 150 étudiants. Gestion administrative, budgétaire et communication auprès de l’administration et des partenaires.</p>
+              </div>
+              <div class="cv-entry">
+                <h5>Formateur &amp; animateur BAFA</h5>
+                <p class="cv-entry-meta">2026 · Organismes de jeunesse et de formation — Bourgogne-Franche-Comté</p>
+                <p>Formateur : encadrement de sessions de formation pour de futurs animateurs, transmission de méthodologies pédagogiques et évaluation des stagiaires. Animateur : encadrement de groupes de jeunes, conception et animation d’activités, gestion de la vie quotidienne et sens aigu des responsabilités.</p>
+              </div>
+              <div class="cv-entry">
+                <h5>Mécanique moto</h5>
+                <p class="cv-entry-meta">Projet personnel</p>
+                <p>Entretien, diagnostic de pannes, démontage/remontage et personnalisation esthétique. Développement de la patience, de la logique et du sens du détail.</p>
+              </div>
+              <div class="cv-entry">
+                <h5>Programmation &amp; développement web</h5>
+                <p class="cv-entry-meta">Auto-formation</p>
+                <p>Auto-formation continue, création de projets personnels et de scripts.</p>
+              </div>
+              <div class="cv-entry">
+                <h5>Interventions terrain sur matériel actif</h5>
+                <p>Interventions sur du matériel actif (switchs, routeurs, bornes Wi-Fi). Installation de matériel, configuration de postes informatiques, lancement et paramétrage d’applications, gestion des appels téléphoniques et organisation de l’emploi du temps. Première expérience en conditions réelles.</p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </article>
+    </section>
+
     <section class="contact" id="contact">
-      <p class="eyebrow">04 — Contact</p>
+      <p class="eyebrow">05 — Contact</p>
       <h2>Une idée ?<br><em>Parlons-en.</em></h2>
       <form id="contact-form">
         <label for="email">dorianccoupat@gmail.com</label>
