@@ -208,8 +208,14 @@ img {
 }
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 56px 28px;
+  grid-template-columns: 1fr;
+}
+.project-feature {
+  display: grid;
+  grid-template-columns: minmax(190px, 320px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 7vw, 100px);
+  max-width: 1000px;
 }
 .project-card {
   display: block;
@@ -280,6 +286,61 @@ img {
 }
 .project-card:hover .project-arrow {
   transform: translate(4px, -4px);
+  color: var(--accent);
+}
+.project-preview {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #05070d;
+  border: 1px solid var(--line);
+}
+.project-preview img {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+  transition: transform 0.35s;
+}
+.project-preview:hover img,
+.project-preview:focus-visible img {
+  transform: scale(1.025);
+}
+.project-preview > span {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 9px 12px;
+  background: var(--accent);
+  color: #0b0b0b;
+  font: 500 11px var(--mono);
+  text-transform: uppercase;
+}
+.project-copy h3 {
+  margin: 0 0 16px;
+  font-size: clamp(32px, 5vw, 64px);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+.project-copy > p:not(.eyebrow) {
+  max-width: 560px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+.project-link {
+  display: inline-block;
+  margin-top: 28px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--accent);
+  color: var(--fg);
+  font: 500 12px var(--mono);
+  text-transform: uppercase;
+}
+.project-link span {
+  margin-left: 8px;
   color: var(--accent);
 }
 .empty {
@@ -529,6 +590,10 @@ img {
     grid-template-columns: 1fr;
     gap: 40px;
   }
+  .project-feature {
+    grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+    gap: 28px;
+  }
   .project-card:nth-child(even) {
     margin-top: 0;
   }
@@ -543,6 +608,12 @@ img {
   }
 }
 @media (max-width: 600px) {
+  .project-feature {
+    grid-template-columns: 1fr;
+  }
+  .project-preview img {
+    max-height: 500px;
+  }
   .menu-toggle {
     display: block;
   }
@@ -586,28 +657,44 @@ img {
 }
 /* ---------- Compétences (liste de codes AC) ---------- */
 .ac-title {
-  margin: 56px 0 16px;
-  font-size: clamp(22px, 3vw, 40px);
-  letter-spacing: -0.03em;
+  margin: 48px 0 16px;
+  color: var(--fg);
+  font: 500 14px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 .ac-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 170px));
+  gap: 12px;
 }
 .ac-list a {
-  display: block;
-  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 15px;
   border: 1px solid var(--line);
-  border-radius: 30px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.025);
   font: 500 12px var(--mono);
   transition:
     background 0.2s,
     color 0.2s,
     border-color 0.2s;
+}
+.ac-list a strong {
+  color: inherit;
+  font: inherit;
+}
+.ac-list .ac-arrow {
+  color: var(--accent);
+  transition: transform 0.2s;
 }
 .ac-list a:hover,
 .ac-list a:focus-visible {
@@ -615,33 +702,323 @@ img {
   border-color: var(--accent);
   color: #000000;
 }
+.ac-list a:hover .ac-arrow,
+.ac-list a:focus-visible .ac-arrow {
+  color: #000;
+  transform: translate(2px, -2px);
+}
+.ac-level {
+  margin: -4px 0 18px;
+  color: var(--muted);
+  font: 500 11px var(--mono);
+  text-transform: uppercase;
+}
+
+.competence-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.competence-card {
+  padding: 28px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.025);
+}
+.competence-card h3 {
+  margin: 0;
+  font-size: clamp(20px, 2vw, 28px);
+  line-height: 1.2;
+}
+.competence-card > p {
+  min-height: 72px;
+  margin: 14px 0 24px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.competence-card .ac-list {
+  gap: 8px;
+}
+.competence-card .ac-list a {
+  padding: 9px 12px;
+}
+.competence-card .ac-list a span {
+  margin-left: 4px;
+  color: var(--accent);
+}
+.competence-card .ac-list a:hover span,
+.competence-card .ac-list a:focus-visible span {
+  color: #000;
+}
+
+@media (max-width: 1000px) {
+  .competence-grid {
+    grid-template-columns: 1fr;
+  }
+  .competence-card > p {
+    min-height: 0;
+  }
+}
 
 /* ---------- Page détail d'une AC ---------- */
 .ac-page {
-  padding: 140px var(--pad) 80px;
-  max-width: 900px;
+  width: min(1280px, 100%);
+  margin: 0 auto;
+  padding: 140px var(--pad) 110px;
+}
+.ac-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.ac-topline .eyebrow {
+  margin: 0;
+}
+.ac-topline .eyebrow span {
+  padding: 0 6px;
+  color: var(--accent);
 }
 .ac-back {
   display: inline-block;
-  margin-bottom: 48px;
   font: 500 12px var(--mono);
   text-transform: uppercase;
   color: var(--muted);
 }
-.ac-back:hover {
+.ac-back:hover,
+.ac-back:focus-visible {
   color: var(--fg);
 }
-.ac-page h1 {
-  font-size: clamp(36px, 6vw, 90px);
-  line-height: 0.95;
-  letter-spacing: -0.05em;
-  margin: 0 0 28px;
+.ac-hero {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
+  align-items: end;
+  gap: clamp(32px, 8vw, 120px);
+  padding: 72px 0 88px;
+  border-bottom: 1px solid var(--line);
+}
+.ac-code {
+  margin: 0;
+  color: var(--accent);
+  font: 800 clamp(64px, 11vw, 150px) / 0.9 var(--font);
+  letter-spacing: -0.08em;
+  overflow-wrap: anywhere;
+}
+.ac-heading .eyebrow {
+  margin-bottom: 20px;
+}
+.ac-heading h1 {
+  max-width: 760px;
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.18;
+  letter-spacing: -0.035em;
   font-weight: 800;
 }
+.ac-content {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(32px, 8vw, 120px);
+  padding: 48px 0;
+}
+.ac-content > .eyebrow {
+  margin: 8px 0 0;
+}
 .ac-desc {
-  max-width: 620px;
-  font-size: 17px;
-  line-height: 1.7;
+  max-width: 700px;
+  margin: 0;
   color: var(--muted);
+  font-size: clamp(18px, 2.2vw, 24px);
+  line-height: 1.75;
   white-space: pre-line;
+}
+.ac-more {
+  display: inline-block;
+  margin-top: 32px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--accent);
+  font: 500 12px var(--mono);
+  text-transform: uppercase;
+}
+.ac-more span {
+  margin-left: 8px;
+  color: var(--accent);
+}
+.ac-more:hover,
+.ac-more:focus-visible {
+  color: var(--accent);
+}
+.ac-project {
+  margin-top: 56px;
+  padding: clamp(22px, 4vw, 36px);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.025);
+}
+.ac-project .eyebrow {
+  margin-bottom: 16px;
+}
+.ac-project h2 {
+  margin: 0 0 10px;
+  font-size: clamp(22px, 3vw, 32px);
+  line-height: 1.15;
+}
+.ac-project > p:not(.eyebrow) {
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.ac-project > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--accent);
+  color: #0b0b0b;
+  font: 500 11px var(--mono);
+  text-transform: uppercase;
+  transition: transform 0.2s, background 0.2s;
+}
+.ac-project > a:hover,
+.ac-project > a:focus-visible {
+  transform: translateY(-2px);
+  background: var(--fg);
+}
+
+@media (max-width: 700px) {
+  .ac-page {
+    padding-top: 112px;
+  }
+  .ac-topline {
+    align-items: flex-start;
+    flex-direction: column-reverse;
+    gap: 14px;
+  }
+  .ac-hero,
+  .ac-content {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .ac-hero {
+    padding: 48px 0 56px;
+  }
+  .ac-code {
+    font-size: clamp(58px, 18vw, 100px);
+  }
+}
+
+/* ---------- Page de présentation d'un projet ---------- */
+.project-detail {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 48px var(--pad) 100px;
+}
+.project-back {
+  display: inline-block;
+  margin-bottom: 90px;
+  color: var(--muted);
+  font: 500 12px var(--mono);
+  text-transform: uppercase;
+}
+.project-back:hover,
+.project-back:focus-visible {
+  color: var(--fg);
+}
+.project-intro {
+  max-width: 900px;
+  margin-bottom: 100px;
+}
+.project-intro h1 {
+  max-width: 850px;
+  margin: 0 0 32px;
+  font-size: clamp(44px, 9vw, 112px);
+  line-height: 0.96;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+}
+.project-subject {
+  max-width: 760px;
+  color: var(--muted);
+  font-size: clamp(17px, 2vw, 22px);
+  line-height: 1.7;
+}
+.project-tags {
+  margin-top: 32px;
+  color: var(--accent);
+  font: 500 12px var(--mono);
+  text-transform: uppercase;
+}
+.project-tags span {
+  padding: 0 8px;
+  color: var(--muted);
+}
+.project-gallery {
+  display: grid;
+  gap: 72px;
+}
+.project-step {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(260px, 1fr);
+  align-items: center;
+  gap: clamp(28px, 6vw, 80px);
+  padding-bottom: 72px;
+  border-bottom: 1px solid var(--line);
+}
+.project-step:nth-child(even) .project-visual {
+  order: 2;
+}
+.project-visual {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #05070d;
+}
+.project-visual img {
+  width: 100%;
+  max-height: 700px;
+  object-fit: contain;
+  transition: transform 0.5s;
+}
+.project-visual:hover img,
+.project-visual:focus-visible img {
+  transform: scale(1.025);
+}
+.project-comment h2 {
+  margin: 0 0 16px;
+  font-size: clamp(26px, 4vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+.project-comment > p:last-child {
+  max-width: 500px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+@media (max-width: 700px) {
+  .project-detail {
+    padding-top: 24px;
+  }
+  .project-back {
+    margin-bottom: 64px;
+  }
+  .project-intro {
+    margin-bottom: 64px;
+  }
+  .project-step {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-bottom: 44px;
+  }
+  .project-step:nth-child(even) .project-visual {
+    order: 0;
+  }
+  .project-visual img {
+    max-height: 600px;
+  }
 }

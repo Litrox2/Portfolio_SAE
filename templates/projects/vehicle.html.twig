@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Voiture autonome Arduino — Dorian{% endblock %}
+{% block description %}Présentation du projet de voiture connectée et de son application de pilotage.{% endblock %}
+
+{% block body %}
+  <main class="project-detail">
+    <a class="project-back" href="{{ path('app_home') }}#competences">← Retour aux compétences</a>
+
+    <header class="project-intro">
+      <p class="eyebrow">Projet · Réseaux &amp; systèmes embarqués</p>
+      <h1>Voiture autonome Arduino</h1>
+      <p class="project-subject">
+        Le travail consiste à concevoir une voiture pilotée par une carte Arduino et une application mobile.
+        L’application permet de commander le véhicule et de consulter les informations envoyées par ses capteurs,
+        notamment les mesures de distance et l’état du GPS.
+      </p>
+      <p class="project-tags">Application mobile <span>·</span> Arduino <span>·</span> Bluetooth <span>·</span> Capteurs</p>
+    </header>
+
+    <section class="project-gallery" aria-label="Étapes du projet">
+      {% for capture in captures %}
+        <article class="project-step">
+          <a class="project-visual" href="{{ asset('images/' ~ capture.fichier) }}" target="_blank" rel="noopener" aria-label="Ouvrir en grand : {{ capture.titre }} (nouvel onglet)">
+            <img src="{{ asset('images/' ~ capture.fichier) }}" alt="Capture d’écran : {{ capture.titre }}" loading="lazy">
+          </a>
+          <div class="project-comment">
+            <p class="eyebrow">Capture {{ '%02d'|format(loop.index) }}</p>
+            <h2>{{ capture.titre }}</h2>
+            <p>{{ capture.commentaire }}</p>
+          </div>
+        </article>
+      {% endfor %}
+    </section>
+  </main>
+{% endblock %}

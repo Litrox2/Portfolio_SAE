@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}TP — Arduino, clavier et écran — Dorian{% endblock %}
+{% block description %}TP de montage Arduino avec clavier matriciel et écran OLED.{% endblock %}
+
+{% block body %}
+  <main class="project-detail">
+    <a class="project-back" href="{{ path('app_home') }}#competences">← Retour aux compétences</a>
+    <header class="project-intro">
+      <p class="eyebrow">TP · Arduino · Système embarqué</p>
+      <h1>Arduino, clavier et écran</h1>
+      <p class="project-subject">
+        Ce TP consiste à relier un clavier matriciel et un écran OLED à une carte Arduino, puis à utiliser
+        un programme qui détecte la touche saisie et actualise l’affichage. Il met en pratique le câblage
+        des composants et le traitement des entrées/sorties.
+      </p>
+      <p class="project-tags">Arduino <span>·</span> Clavier matriciel <span>·</span> Écran OLED</p>
+    </header>
+    <section class="project-gallery" aria-label="Montage du TP Arduino avec clavier et écran">
+      {% for capture in captures %}
+        <article class="project-step">
+          <a class="project-visual" href="{{ asset('images/' ~ capture.fichier) }}" target="_blank" rel="noopener" aria-label="Ouvrir en grand : {{ capture.titre }} (nouvel onglet)">
+            <img src="{{ asset('images/' ~ capture.fichier) }}" alt="Photo : {{ capture.titre }}" loading="lazy">
+          </a>
+          <div class="project-comment">
+            <p class="eyebrow">Étape {{ '%02d'|format(loop.index) }}</p>
+            <h2>{{ capture.titre }}</h2>
+            <p>{{ capture.commentaire }}</p>
+          </div>
+        </article>
+      {% endfor %}
+    </section>
+  </main>
+{% endblock %}

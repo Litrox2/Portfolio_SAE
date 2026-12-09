@@ -1,27 +1,20 @@
-<!doctype html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0b0b">
-  <meta name="description" content="Portfolio de Dorian, étudiant en BUT R&T à Roanne : projets, compétences et contact.">
-  <title>Dorian — Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-  <script src="{{ asset('projets.js') }}" defer></script>
-  <script src="{{ asset('script.js') }}" defer></script>
-</head>
-<body>
+{% extends 'base.html.twig' %}
+
+{% block title %}Dorian — Portfolio{% endblock %}
+{% block description %}Portfolio de Dorian, étudiant en BUT R&T à Roanne : compétences, parcours et contact.{% endblock %}
+{% block javascripts %}
+  {{ parent() }}
+  <script src="{{ asset('js/script.js') }}" defer></script>
+{% endblock %}
+
+{% block body %}
   <div class="cursor" aria-hidden="true"></div>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
 
   <header class="site-header">
-    <a class="wordmark" href="#accueil" aria-label="Accueil">UP<span>©</span></a>
+    <a class="wordmark" href="#accueil" aria-label="Accueil">Dorian<span>©</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
     <nav id="navigation" class="navigation" aria-label="Navigation principale">
-      <a href="#projets">Projets</a>
       <a href="#apropos">À propos</a>
       <a href="#competences">Compétences</a>
       <a href="#contact">Contact</a>
@@ -32,15 +25,8 @@
     <section class="hero" id="accueil">
       <p class="eyebrow"><i></i> Étudiant en BUT R&amp;T — Roanne / Lyon</p>
       <h1>Salut,<br>moi c’est<br><em>Dorian.</em></h1>
-      <p class="hero-intro">Je construis des réseaux, des apps et des petits projets qui me ressemblent. Voici ce que j’ai fait jusqu’ici.</p>
-      <a class="scroll-cue" href="#projets">Voir mes projets ↓</a>
-    </section>
-    <section class="projects" id="projets">
-      <div class="section-head">
-        <p class="eyebrow">Projets</p>
-        <h2>Projets<span class="dot">.</span></h2>
-      </div>
-      <div class="project-grid" id="project-grid"></div>
+      <p class="hero-intro">Je construis des réseaux, des applications et des systèmes connectés qui me ressemblent.</p>
+      <a class="scroll-cue" href="#competences">Explorer mes compétences ↓</a>
     </section>
 
     <div class="marquee" aria-hidden="true">
@@ -52,19 +38,61 @@
       </div>
     </div>
     {% set competences = [
-      { titre: "Administrer les réseaux et l'Internet", prefixe: 'ACC11' },
-      { titre: 'Connecter les entreprises et les usagers', prefixe: 'ACC12' },
-      { titre: 'Créer des outils et des applications informatiques pour les R&T', prefixe: 'ACC13' },
+      {
+        titre: 'RT1',
+        prefixe: 'AC11',
+        acs: [
+          'Maîtriser les lois fondamentales de l’électricité afin d’intervenir sur des équipements de réseaux et télécommunications',
+          'Comprendre l’architecture et les fondements des systèmes numériques, les principes du codage de l’information, des communications et de l’Internet',
+          'Configurer les fonctions de base du réseau local',
+          'Maîtriser les rôles et les principes fondamentaux des systèmes d’exploitation afin d’interagir avec ceux-ci pour la configuration et l’administration des réseaux et services fournis',
+          'Savoir identifier les dysfonctionnements du réseau local',
+          'Installer un poste client, expliquer la procédure mise en place',
+        ],
+      },
+      {
+        titre: 'RT2',
+        niveau: 'Découvrir les transmissions et la ToIP',
+        prefixe: 'AC12',
+        acs: [
+          'Mesurer et analyser les signaux',
+          'Caractériser des systèmes de transmissions élémentaires et découvrir la modélisation mathématique de leur fonctionnement',
+          'Déployer des supports de transmission',
+          'Connecter les systèmes de ToIP',
+          'Communiquer avec un tiers (client, collaborateur...) et adapter son discours et sa langue à son interlocuteur',
+        ],
+      },
+      {
+        titre: 'RT3',
+        niveau: 'S’intégrer dans un service informatique',
+        prefixe: 'AC13',
+        acs: [
+          'Utiliser un système informatique et ses outils',
+          'Lire, exécuter, corriger et modifier un programme',
+          'Traduire un algorithme, dans un langage et pour un environnement donné',
+          'Connaître l’architecture et les technologies d’un site Web',
+          'Choisir les mécanismes de gestion de données adaptés au développement de l’outil et argumenter ses choix',
+          'S’intégrer dans un environnement propice au développement et au travail collaboratif',
+        ],
+      },
     ] %}
 
     <section class="skills" id="competences">
       <p class="eyebrow">01 — Compétences</p>
       {% for comp in competences %}
         <h3 class="ac-title">{{ comp.titre }}</h3>
+        {% if comp.niveau is defined %}<p class="ac-level">Niveau : {{ comp.niveau }}</p>{% endif %}
         <ul class="ac-list">
-          {% for i in 1..6 %}
-            {% set code = comp.prefixe ~ '.0' ~ i %}
-            <li><a href="{{ path('ac_detail', {slug: code|lower|replace({'.': '-'})}) }}">{{ code }}</a></li>
+          {% for titre in comp.acs %}
+            {% set code = comp.prefixe ~ '.0' ~ loop.index %}
+            <li>
+              <a href="{{ path('ac_detail', {slug: code|lower|replace({'.': '-'})}) }}"
+                 aria-label="{{ code }} : {{ titre }}"
+                 title="{{ titre }}">
+                <strong>{{ code }}</strong>
+                <span class="ac-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
           {% endfor %}
         </ul>
       {% endfor %}
@@ -74,16 +102,16 @@
       <p class="eyebrow">02 — À propos</p>
       <p class="about-big">Je suis en BUT Réseaux &amp; Télécommunications. Ce qui me plaît, c’est de comprendre comment les choses communiquent, puis d’en faire quelque chose d’utile et de beau.</p>
       <div class="about-cols">
-        <p>Je travaille souvent en groupe, et j’aime ça : on apprend plus vite à plusieurs. À côté des cours, je code des apps, je bricole et je creuse les sujets qui m’intriguent, de la moto électrique aux réseaux.</p>
+        <p>Je travaille souvent en groupe, et j’aime ça : on apprend plus vite à plusieurs. À côté des cours, je code des applications, je bricole et je creuse les sujets qui m’intriguent, de la moto électrique aux réseaux.</p>
       </div>
     </section>
 
-    <section class="skills" id="competences">
+    <section class="skills" id="savoir-faire">
       <p class="eyebrow">03 — Savoir-faire</p>
       <ul class="skill-list">
         <li><span>01</span><h3>Réseaux &amp; télécoms</h3><p>Ce que j’apprends en BUT R&amp;T : connecter, configurer, comprendre.</p></li>
         <li><span>02</span><h3>Développement d’apps</h3><p>Apps iPhone en SwiftUI, et un peu de web.</p></li>
-        <li><span>03</span><h3>Travail en équipe</h3><p>Présentations, soutenances et projets de groupe.</p></li>
+        <li><span>03</span><h3>Travail en équipe</h3><p>Présentations, soutenances et collaborations.</p></li>
       </ul>
     </section>
 
@@ -106,15 +134,4 @@
     <a href="#accueil">Retour en haut ↑</a>
   </footer>
 
-  <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <button class="modal-close" type="button" aria-label="Fermer">Fermer ✕</button>
-    <div class="modal-inner">
-      <p class="eyebrow" id="modal-meta"></p>
-      <h2 id="modal-title"></h2>
-      <p class="modal-desc" id="modal-desc"></p>
-      <a class="modal-link" id="modal-link" href="#" target="_blank" rel="noopener" hidden>Voir le projet ↗</a>
-      <div class="modal-images" id="modal-images"></div>
-    </div>
-  </div>
-</body>
-</html>
+{% endblock %}

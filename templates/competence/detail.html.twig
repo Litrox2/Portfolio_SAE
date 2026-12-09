@@ -2,22 +2,74 @@
 
 {% block title %}{{ code }} — Dorian{% endblock %}
 
-{% block stylesheets %}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-{% endblock %}
-
 {% block body %}
-  <main class="ac-page">
-    <a class="ac-back"
-        href="{{ path('app_home') }}#competences"
-        onclick="if (document.referrer.startsWith(location.origin)) { history.back(); return false; }">
-        ← Retour aux compétences
-    </a>
-    <p class="eyebrow">{{ code }}</p>
-    <h1>{{ ac.titre }}</h1>
-    <p class="ac-desc">{{ ac.description }}</p>
+  <div class="cursor" aria-hidden="true"></div>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="{{ path('app_home') }}#accueil" aria-label="Accueil">Dorian<span>©</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+    <nav id="navigation" class="navigation" aria-label="Navigation principale">
+      <a href="{{ path('app_home') }}#accueil">Accueil</a>
+      <a href="{{ path('app_home') }}#apropos">À propos</a>
+      <a href="{{ path('app_home') }}#competences">Compétences</a>
+      <a href="{{ path('app_home') }}#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="contenu" class="ac-page">
+    <div class="ac-topline">
+      <a class="ac-back" href="{{ path('app_home') }}#competences">← Retour aux compétences</a>
+      <p class="eyebrow">Portfolio <span>/</span> BUT R&amp;T <span>/</span> Compétences</p>
+    </div>
+
+    <section class="ac-hero" aria-labelledby="ac-title">
+      <p class="ac-code">{{ code }}</p>
+      <div class="ac-heading">
+        <p class="eyebrow"><i></i> Apprentissage critique</p>
+        <h1 id="ac-title">{{ ac.titre }}</h1>
+      </div>
+    </section>
+
+    <section class="ac-content" aria-label="Présentation de la compétence">
+      <p class="eyebrow">En bref</p>
+      <div>
+        <p class="ac-desc">{{ ac.description }}</p>
+        <a class="ac-more" href="{{ path('app_home') }}#competences">Voir les autres compétences <span aria-hidden="true">↗</span></a>
+        {% for projet in projets_associes %}
+          <aside class="ac-project">
+            <p class="eyebrow">Projet associé</p>
+            <h2>{{ projet.titre }}</h2>
+            <p>Découvre cette réalisation et les étapes associées à cette compétence.</p>
+            <a href="{{ path(projet.route) }}">Voir le projet complet <span aria-hidden="true">↗</span></a>
+          </aside>
+        {% endfor %}
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <span>Dorian © {{ 'now'|date('Y') }}</span>
+    <a href="{{ path('app_home') }}#accueil">Retour en haut ↑</a>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const navigation = document.querySelector('.navigation');
+    menuButton.addEventListener('click', () => {
+      const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!isOpen));
+      navigation.classList.toggle('is-open', !isOpen);
+    });
+    navigation.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+      menuButton.setAttribute('aria-expanded', 'false');
+      navigation.classList.remove('is-open');
+    }));
+    const cursor = document.querySelector('.cursor');
+    window.addEventListener('pointermove', (event) => {
+      cursor.style.opacity = '1';
+      cursor.style.left = `${event.clientX}px`;
+      cursor.style.top = `${event.clientY}px`;
+    });
+  </script>
 {% endblock %}
