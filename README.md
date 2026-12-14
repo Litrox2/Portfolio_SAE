@@ -2,6 +2,16 @@
 
 Portfolio personnel réalisé avec Symfony 7.4, PHP 8.2 ou supérieur (versions 8.2 et suivantes de PHP 8.x), Twig, Bootstrap et le thème Bootswatch Superhero. L’application ne possède pas de base de données : les contenus sont dans les contrôleurs/services, et le formulaire de contact ne conserve que l’autorisation temporaire de télécharger le CV dans la session.
 
+## Architecture du site
+
+Le schéma est dérivé des routes et templates Symfony présents dans le projet.
+
+![Architecture du site Symfony](docs/architecture_site.svg)
+
+- [Schéma modifiable draw.io](docs/architecture_site.drawio)
+- [Image PNG du schéma](docs/architecture_site.png)
+- [Description des routes, templates et flux](docs/ARCHITECTURE.md)
+
 ## Installation sur un nouvel ordinateur
 
 Prérequis : PHP 8.2 ou supérieur, Composer et Symfony CLI. Le fichier `.php-version` demande à Symfony CLI d’utiliser n’importe quelle version PHP 8.x disponible ; Composer vérifie ensuite qu’elle est au minimum en 8.2.
