@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1720" height="1120" viewBox="0 0 1720 1120">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#667085"/></marker></defs>
+<rect width="1720" height="1120" fill="#ffffff"/>
+<text x="40" y="42" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#172033">Architecture du portfolio Symfony</text>
+<text x="40" y="72" font-family="Arial,sans-serif" font-size="14" fill="#475467">Routes applicatives, contrôleurs, templates, navigation et génération du CV — constatés dans le code.</text>
+<rect x="510" y="100" width="700" height="110" rx="12" fill="#e9edf2" stroke="#495666" stroke-width="2"/>
+<text x="528" y="127" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#172033">Gabarit commun · base.html.twig</text>
+<text x="528" y="152" font-family="Arial,sans-serif" font-size="13" fill="#344054">partials/navbar.html.twig · navigation et menu thème</text>
+<text x="528" y="173" font-family="Arial,sans-serif" font-size="13" fill="#344054">partials/footer.html.twig · contact, mentions légales</text>
+<rect x="510" y="225" width="700" height="80" rx="12" fill="#e9edf2" stroke="#495666" stroke-width="2"/>
+<text x="528" y="252" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#172033">Fonctions communes</text>
+<text x="528" y="277" font-family="Arial,sans-serif" font-size="13" fill="#344054">site.js : thème clair/sombre mémorisé · menu clavier/mobile</text>
+<text x="528" y="298" font-family="Arial,sans-serif" font-size="13" fill="#344054">Page 404 : templates/bundles/TwigBundle/Exception/error404.html.twig</text>
+<rect x="30" y="340" width="400" height="190" rx="12" fill="#dceeff" stroke="#155a96" stroke-width="2"/>
+<text x="46" y="367" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#172033">Accueil · EN</text>
+<text x="46" y="394" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">/ · app_home · ANY</text>
+<text x="46" y="421" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">HomeController::index</text>
+<text x="46" y="448" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">home/index.html.twig</text>
+<text x="46" y="475" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">Menu : loisirs, CV, compétences, contact</text>
+<rect x="450" y="340" width="400" height="190" rx="12" fill="#dceeff" stroke="#155a96" stroke-width="2"/>
+<text x="466" y="367" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#172033">Loisirs · EN*</text>
+<text x="466" y="394" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">/loisirs · app_hobbies · ANY</text>
+<text x="466" y="421" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">PortfolioController::hobbies</text>
+<text x="466" y="448" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">pages/hobbies.html.twig</text>
+<text x="466" y="475" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">*Contenu anglais, lang HTML hérité = fr</text>
+<rect x="870" y="340" width="400" height="190" rx="12" fill="#eee5ff" stroke="#6540a0" stroke-width="2"/>
+<text x="886" y="367" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#172033">CV · FR</text>
+<text x="886" y="394" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">/cv · app_cv · ANY</text>
+<text x="886" y="421" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">PortfolioController::cv</text>
+<text x="886" y="448" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">pages/cv.html.twig</text>
+<text x="886" y="475" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">Formulaire requis avant export</text>
+<rect x="1290" y="340" width="400" height="190" rx="12" fill="#eee5ff" stroke="#6540a0" stroke-width="2"/>
+<text x="1306" y="367" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#172033">E-Portfolio · FR</text>
+<text x="1306" y="394" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">/eportfolio · app_eportfolio · ANY</text>
+<text x="1306" y="421" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">PortfolioController::eportfolio</text>
+<text x="1306" y="448" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">pages/eportfolio.html.twig</text>
+<text x="1306" y="475" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">Liens vers AC, projets et preuves</text>
+<rect x="30" y="585" width="400" height="190" rx="12" fill="#ddf5e6" stroke="#207344" stroke-width="2"/>
+<text x="46" y="612" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#172033">Inscription · FR</text>
+<text x="46" y="639" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">/inscription · app_registration</text>
+<text x="46" y="666" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">GET|POST · PortfolioController::registration</text>
+<text x="46" y="693" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">pages/registration.html.twig</text>
+<text x="46" y="720" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">FormType + validation + CSRF</text>
+<rect x="450" y="585" width="400" height="190" rx="12" fill="#eee5ff" stroke="#6540a0" stroke-width="2"/>
+<text x="466" y="612" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#172033">Mentions légales · FR</text>
+<text x="466" y="639" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">/mentions-legales · app_legal · ANY</text>
+<text x="466" y="666" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">PortfolioController::legal</text>
+<text x="466" y="693" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">pages/legal.html.twig</text>
+<text x="466" y="720" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">Accessible par le footer</text>
+<rect x="870" y="585" width="400" height="190" rx="12" fill="#eee5ff" stroke="#6540a0" stroke-width="2"/>
+<text x="886" y="612" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#172033">Détail AC · FR</text>
+<text x="886" y="639" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">/competence/{slug} · ac_detail · ANY</text>
+<text x="886" y="666" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">CompetenceController::detail</text>
+<text x="886" y="693" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">competence/detail.html.twig</text>
+<text x="886" y="720" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">AC11, AC12 et AC13 définis au contrôleur</text>
+<rect x="1290" y="585" width="400" height="190" rx="12" fill="#eee5ff" stroke="#6540a0" stroke-width="2"/>
+<text x="1306" y="612" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#172033">Réalisations · FR</text>
+<text x="1306" y="639" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">/realisations/{slug} · portfolio_show · ANY</text>
+<text x="1306" y="666" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">PortfolioController::portfolioProject</text>
+<text x="1306" y="693" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">projects/portfolio-detail.html.twig</text>
+<text x="1306" y="720" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">Slugs : app-notes-devoirs, stark-varg, connecter</text>
+<rect x="30" y="830" width="400" height="190" rx="12" fill="#eee5ff" stroke="#6540a0" stroke-width="2"/>
+<text x="46" y="857" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#172033">Voiture autonome · FR</text>
+<text x="46" y="884" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">/projets/voiture-autonome-arduino</text>
+<text x="46" y="911" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">project_vehicle · ProjectController::vehicle</text>
+<text x="46" y="938" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">projects/vehicle.html.twig</text>
+<text x="46" y="965" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">Galerie de captures Arduino</text>
+<rect x="450" y="830" width="400" height="190" rx="12" fill="#eee5ff" stroke="#6540a0" stroke-width="2"/>
+<text x="466" y="857" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#172033">TP câblage cuivre · FR</text>
+<text x="466" y="884" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">/tp/cablage-cuivre · tp_cablage_cuivre</text>
+<text x="466" y="911" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">ProjectController::copperWiring</text>
+<text x="466" y="938" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">projects/tp-cablage-cuivre.html.twig</text>
+<text x="466" y="965" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">Preuve accessible depuis accueil / E-Portfolio</text>
+<rect x="870" y="830" width="400" height="190" rx="12" fill="#eee5ff" stroke="#6540a0" stroke-width="2"/>
+<text x="886" y="857" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#172033">TP Arduino · FR</text>
+<text x="886" y="884" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">/tp/arduino-clavier-ecran · tp_arduino_clavier_ecran</text>
+<text x="886" y="911" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">ProjectController::arduinoKeypadDisplay</text>
+<text x="886" y="938" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">projects/tp-arduino-clavier-ecran.html.twig</text>
+<text x="886" y="965" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">Preuve accessible depuis accueil / E-Portfolio</text>
+<rect x="1290" y="830" width="400" height="190" rx="12" fill="#ddf5e6" stroke="#207344" stroke-width="2"/>
+<text x="1306" y="857" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#172033">Téléchargement CV · fonctionnalité</text>
+<text x="1306" y="884" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">/cv/telecharger/{format} · app_cv_download · ANY</text>
+<text x="1306" y="911" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">PortfolioController::downloadCv · PDF ou DOCX</text>
+<text x="1306" y="938" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">PDF : pages/cv-export.html.twig + Dompdf</text>
+<text x="1306" y="965" font-family="Arial,sans-serif" font-size="12.5" fill="#172033">DOCX : PHPWord, sans template Twig</text>
+<text x="35" y="1080" font-family="Arial,sans-serif" font-size="13" fill="#344054">Liens : menu → Accueil, Loisirs, CV, E-Portfolio et Inscription · Accueil → réalisations et TP · E-Portfolio → détails AC et projets</text>
+<text x="35" y="1102" font-family="Arial,sans-serif" font-size="13" fill="#344054">Flux CV : CV → formulaire validé → téléchargement PDF (Dompdf) ou DOCX (PHPWord) · Footer → mentions légales</text>
+<rect x="35" y="1035" width="24" height="18" rx="3" fill="#dceeff" stroke="#155a96" stroke-width="2"/>
+<text x="67" y="1050" font-family="Arial,sans-serif" font-size="13" fill="#172033">Pages en anglais</text>
+<rect x="350" y="1035" width="24" height="18" rx="3" fill="#eee5ff" stroke="#6540a0" stroke-width="2"/>
+<text x="382" y="1050" font-family="Arial,sans-serif" font-size="13" fill="#172033">Pages en français</text>
+<rect x="665" y="1035" width="24" height="18" rx="3" fill="#ddf5e6" stroke="#207344" stroke-width="2"/>
+<text x="697" y="1050" font-family="Arial,sans-serif" font-size="13" fill="#172033">Fonctionnalités</text>
+<rect x="980" y="1035" width="24" height="18" rx="3" fill="#e9edf2" stroke="#495666" stroke-width="2"/>
+<text x="1012" y="1050" font-family="Arial,sans-serif" font-size="13" fill="#172033">Éléments communs</text>
+</svg>

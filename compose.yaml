@@ -1,0 +1,2 @@
+# Services d'infrastructure locaux ; l'application PHP se lance séparément avec Symfony CLI.volumes:
+

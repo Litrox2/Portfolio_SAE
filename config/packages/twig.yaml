@@ -1,0 +1,7 @@
+# Twig ne charge que les templates portant l'extension .twig.
+twig:
+    file_name_pattern: '*.twig'
+
+when@test:
+    twig:
+        strict_variables: true

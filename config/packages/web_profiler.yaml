@@ -1,0 +1,12 @@
+# Barre d'outils de diagnostic en dev ; collecte désactivée pendant les tests.
+when@dev:
+    web_profiler:
+        toolbar: true
+
+    framework:
+        profiler: true
+
+when@test:
+    framework:
+        profiler:
+            collect: false

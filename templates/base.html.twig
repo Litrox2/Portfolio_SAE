@@ -1,0 +1,26 @@
+<!doctype html>
+{# Gabarit commun : langue, métadonnées SEO, thème Bootswatch, navigation et pied de page. #}
+<html lang="{% block language %}fr{% endblock %}" data-bs-theme="dark">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0e2b">
+    <meta name="description" content="{% block description %}Portfolio de Dorian Coupat Capdeville, étudiant en BUT Réseaux et Télécommunications.{% endblock %}">
+    <title>{% block title %}Dorian Coupat Capdeville — Portfolio{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+    {# Superhero apporte Bootstrap 5 et une palette sombre cohérente avec le portfolio. #}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.8/dist/superhero/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    {% block stylesheets %}{% endblock %}
+    <script src="{{ asset('js/site.js') }}" defer></script>
+    {% block javascripts %}{% endblock %}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{{ app.request.attributes.get('_route') == 'app_home' ? 'Skip to content' : 'Aller au contenu' }}</a>
+    {% include 'partials/navbar.html.twig' %}
+    {% block body %}{% endblock %}
+    {% include 'partials/footer.html.twig' %}
+  </body>
+</html>

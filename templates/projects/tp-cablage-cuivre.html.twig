@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}TP — Câblage et test cuivre — Dorian{% endblock %}
+{% block description %}TP de réalisation et de vérification d’un câblage cuivre.{% endblock %}
+
+{% block body %}
+  {# Les photos locales sont rangées dans public/images ; les titres et textes viennent du contrôleur. #}
+  {# Présentation et galerie du TP ; les captures et leurs légendes viennent du contrôleur. #}
+  <main class="project-detail" id="main-content">
+    <a class="project-back" href="{{ path('app_eportfolio') }}">← Retour à l’E-Portfolio</a>
+    {# Titre, contexte et mots-clés affichés avant les étapes photographiées. #}
+    <header class="project-intro">
+      <p class="eyebrow">TP · Réseaux · Supports de transmission</p>
+      <h1>Câblage et test cuivre</h1>
+      <p class="project-subject">
+        Ce TP porte sur la préparation d’un lien cuivre, le raccordement des conducteurs et la vérification
+        du câble avec un testeur. Les mesures aident à contrôler le câblage et à repérer d’éventuels défauts.
+      </p>
+      <p class="project-tags">Câblage cuivre <span>·</span> Raccordement <span>·</span> Mesures</p>
+    </header>
+    {# Génère les cartes d'étape depuis la collection captures passée par ProjectController. #}
+    <section class="project-gallery" aria-label="Étapes du TP de câblage et test cuivre">
+      {% for capture in captures %}
+        <article class="project-step">
+          <a class="project-visual" href="{{ asset('images/' ~ capture.fichier) }}" target="_blank" rel="noopener" aria-label="Ouvrir en grand : {{ capture.titre }} (nouvel onglet)">
+            <img src="{{ asset('images/' ~ capture.fichier) }}" alt="Photo : {{ capture.titre }}" loading="lazy">
+          </a>
+          <div class="project-comment">
+            <p class="eyebrow">Étape {{ '%02d'|format(loop.index) }}</p>
+            <h2>{{ capture.titre }}</h2>
+            <p>{{ capture.commentaire }}</p>
+          </div>
+        </article>
+      {% endfor %}
+    </section>
+  </main>
+{% endblock %}

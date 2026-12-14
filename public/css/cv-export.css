@@ -1,0 +1,10 @@
+/* Feuille dédiée au CV PDF exporté par Dompdf. */
+@page { margin: 18mm 17mm; }
+body { color: #172033; font: 10pt Arial, sans-serif; line-height: 1.45; }
+header { border-bottom: 3px solid #d97706; margin-bottom: 18px; padding-bottom: 12px; }
+h1 { color: #12233d; font-size: 24pt; margin: 0 0 4px; }
+.target-job { color: #9a4f00; font-size: 13pt; font-weight: bold; margin: 0 0 6px; }
+header p { margin: 5px 0; }
+h2 { border-bottom: 1px solid #c9d2df; color: #12233d; font-size: 14pt; margin: 18px 0 7px; padding-bottom: 4px; }
+ul { margin: 5px 0 0; padding-left: 19px; }
+li { margin-bottom: 5px; }

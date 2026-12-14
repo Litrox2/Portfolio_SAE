@@ -1,0 +1,11 @@
+{# Page personnalisée rendue par Symfony lorsqu’une adresse n’existe pas. #}
+{% extends 'base.html.twig' %}
+{% block title %}Page introuvable — Dorian{% endblock %}
+{% block body %}
+  <main class="page-shell container error-page" id="main-content">
+    <p class="eyebrow">Erreur 404</p>
+    <h1>Cette page est introuvable.</h1>
+    <p>Le lien a peut-être changé ou la page n’existe plus.</p>
+    <a class="btn btn-primary" href="{{ path('app_home') }}">Retour à l’accueil</a>
+  </main>
+{% endblock %}

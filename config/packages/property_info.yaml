@@ -1,0 +1,4 @@
+# Permet à Symfony d'extraire les types depuis les constructeurs PHP.
+framework:
+    property_info:
+        with_constructor_extractor: true

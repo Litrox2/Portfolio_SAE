@@ -1,0 +1,11 @@
+# Protège les formulaires et les routes de sécurité avec des jetons CSRF sans état.
+framework:
+    form:
+        csrf_protection:
+            token_id: submit
+
+    csrf_protection:
+        stateless_token_ids:
+            - submit
+            - authenticate
+            - logout

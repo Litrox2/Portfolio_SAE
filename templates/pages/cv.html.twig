@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+{% block title %}Mon CV — Dorian{% endblock %}
+{% block description %}Consulter et télécharger le CV complet de Dorian Coupat Capdeville.{% endblock %}
+
+{% block body %}
+  <main class="page-shell container cv-page" id="main-content">
+    <a class="page-back" href="{{ path('app_home') }}">← Retour à l’accueil</a>
+    <header class="page-intro cv-page-header">
+      <div>
+        <p class="eyebrow">Curriculum vitæ</p>
+        <h1>Mon CV complet</h1>
+        <p>Consultez mon CV dans son intégralité ou téléchargez le document PDF.</p>
+      </div>
+      <div class="d-flex flex-wrap gap-2 cv-actions">
+        <a class="btn btn-primary" href="{{ asset('images/CV_DCC.pdf') }}" download>Télécharger mon CV (PDF)</a>
+        <a class="btn btn-outline-light" href="{{ asset('images/CV_DCC.pdf') }}" target="_blank" rel="noopener">Ouvrir dans un nouvel onglet</a>
+      </div>
+    </header>
+
+    <section class="cv-pdf-preview" aria-label="Aperçu du CV complet">
+      <iframe src="{{ asset('images/CV_DCC.pdf') }}" title="CV complet de Dorian Coupat Capdeville">
+        <p>Votre navigateur ne peut pas afficher le PDF. <a href="{{ asset('images/CV_DCC.pdf') }}">Télécharger le CV complet</a>.</p>
+      </iframe>
+    </section>
+  </main>
+{% endblock %}

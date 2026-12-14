@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ code }} — Dorian{% endblock %}
+
+{% block body %}
+  {# Les variables code, ac et projets_associes sont préparées par CompetenceController. #}
+
+  {# Contenu principal de l'apprentissage critique sélectionné dans l'URL. #}
+  <main id="main-content" class="ac-page">
+    <div class="ac-topline">
+      <a class="ac-back" href="{{ path('app_eportfolio') }}">← Retour à l’E-Portfolio</a>
+      <p class="eyebrow">Portfolio <span>/</span> BUT R&amp;T <span>/</span> Compétences</p>
+    </div>
+
+    {# Présente le code (AC11.01) et le titre transmis par CompetenceController. #}
+    <section class="ac-hero" aria-labelledby="ac-title">
+      <p class="ac-code">{{ code }}</p>
+      <div class="ac-heading">
+        <p class="eyebrow"><i></i> Apprentissage critique</p>
+        <h1 id="ac-title">{{ ac.titre }}</h1>
+      </div>
+    </section>
+
+    {# Description et liste éventuelle de projets associés générée par une boucle Twig. #}
+    <section class="ac-content" aria-label="Présentation de la compétence">
+      <p class="eyebrow">En bref</p>
+      <div>
+        <p class="ac-desc">{{ ac.description }}</p>
+        {% if illustrations is not empty %}
+          <div class="ac-illustrations" aria-label="Illustrations du diagnostic réseau">
+            {% for illustration in illustrations %}
+              <figure class="ac-illustration">
+                <a href="{{ asset('images/' ~ illustration.fichier) }}" target="_blank" rel="noopener" aria-label="Ouvrir l’illustration en grand (nouvel onglet)">
+                  <img src="{{ asset('images/' ~ illustration.fichier) }}" alt="{{ illustration.alt }}" loading="lazy">
+                </a>
+                <figcaption>{{ illustration.legende }}</figcaption>
+              </figure>
+            {% endfor %}
+          </div>
+        {% endif %}
+        <a class="ac-more" href="{{ path('app_eportfolio') }}">Voir les autres compétences <span aria-hidden="true">↗</span></a>
+        {% for projet in projets_associes %}
+          <aside class="ac-project">
+            <p class="eyebrow">Projet associé</p>
+            <h2>{{ projet.titre }}</h2>
+            <p>Découvre cette réalisation et les étapes associées à cette compétence.</p>
+            <a href="{{ path(projet.route) }}">Voir le projet complet <span aria-hidden="true">↗</span></a>
+          </aside>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+
+{% endblock %}
