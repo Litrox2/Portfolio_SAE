@@ -1,3 +1,4 @@
+# Canaux disponibles pour les notifications ; aucun destinataire réel n'est configuré ici.
 framework:
     notifier:
         chatter_transports:

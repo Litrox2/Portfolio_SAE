@@ -1,4 +1,5 @@
 #!/usr/bin/env php
 <?php
 
+// Relais vers PHPUnit installé par Composer : `php bin/phpunit` lance tests/.
 require dirname(__DIR__).'/vendor/phpunit/phpunit/phpunit';

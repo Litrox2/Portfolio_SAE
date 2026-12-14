@@ -23,8 +23,12 @@
  * }>
  */
 return [
+    // Code de l'application, local au dépôt et résolu par Symfony AssetMapper.
     'app' => ['path' => './assets/app.js', 'entrypoint' => true],
+    // Paquet Stimulus externe, récupéré par `php bin/console importmap:install` dans assets/vendor/.
     '@hotwired/stimulus' => ['version' => '3.2.2'],
+    // Chargeur Symfony local à vendor/ ; il démarre les contrôleurs Stimulus de l'application.
     '@symfony/stimulus-bundle' => ['path' => './vendor/symfony/stimulus-bundle/assets/dist/loader.js'],
+    // Paquet Turbo externe, téléchargé et épinglé à cette version par importmap:install.
     '@hotwired/turbo' => ['version' => '8.0.23'],
 ];

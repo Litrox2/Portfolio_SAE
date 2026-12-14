@@ -4,9 +4,12 @@
 {% block description %}Présentation du projet de voiture connectée et de son application de pilotage.{% endblock %}
 
 {% block body %}
-  <main class="project-detail">
-    <a class="project-back" href="{{ path('app_home') }}#competences">← Retour aux compétences</a>
+  {# Chaque image est un fichier local de public/images ; ProjectController fournit les légendes. #}
+  {# Présentation de la voiture autonome, suivie d'une galerie de captures d'application. #}
+  <main class="project-detail" id="main-content">
+    <a class="project-back" href="{{ path('app_eportfolio') }}">← Retour à l’E-Portfolio</a>
 
+    {# Modifier ici le titre, le résumé et les technologies présentées. #}
     <header class="project-intro">
       <p class="eyebrow">Projet · Réseaux &amp; systèmes embarqués</p>
       <h1>Voiture autonome Arduino</h1>
@@ -18,6 +21,7 @@
       <p class="project-tags">Application mobile <span>·</span> Arduino <span>·</span> Bluetooth <span>·</span> Capteurs</p>
     </header>
 
+    {# Une étape par entrée de captures ; les chemins d'image sont résolus dans public/images/. #}
     <section class="project-gallery" aria-label="Étapes du projet">
       {% for capture in captures %}
         <article class="project-step">

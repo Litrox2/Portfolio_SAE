@@ -8,4 +8,5 @@
 #   bin/console debug:router
 
 controllers:
+    # Charge automatiquement les contrôleurs PHP et leurs attributs #[Route].
     resource: routing.controllers

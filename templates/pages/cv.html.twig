@@ -1,0 +1,41 @@
+{# Le contenu du CV vient du même fournisseur que les exports PDF et DOCX. #}
+{% extends 'base.html.twig' %}
+{% block title %}CV — {{ cv.nom }}{% endblock %}
+{% block description %}CV de {{ cv.nom }}, étudiant en BUT Réseaux et Télécommunications, avec ses formations, expériences et compétences.{% endblock %}
+
+{% block body %}
+  <main class="page-shell container cv-page" id="main-content">
+    <a class="page-back" href="{{ path('app_home') }}">← Retour à l’accueil</a>
+    <header class="page-intro cv-page-header">
+      <div>
+        <p class="eyebrow">Curriculum vitæ</p>
+        <h1>{{ cv.poste }}</h1>
+        <p>{{ cv.nom }} · {{ cv.groupe }} · <a href="mailto:{{ cv.email }}">{{ cv.email }}</a></p>
+      </div>
+      <div class="d-flex flex-wrap gap-2 cv-actions">
+        {% if app.session.get('cv_download_allowed', false) %}
+          <button class="btn btn-outline-light" type="button" data-print-cv>Imprimer / enregistrer en PDF</button>
+          <a class="btn btn-primary" href="{{ path('app_cv_download', {format: 'pdf'}) }}">Télécharger PDF</a>
+          <a class="btn btn-primary" href="{{ path('app_cv_download', {format: 'docx'}) }}">Télécharger DOCX</a>
+        {% else %}
+          <a class="btn btn-primary" href="{{ path('app_registration') }}">Formulaire pour télécharger</a>
+        {% endif %}
+      </div>
+    </header>
+
+    <article class="card cv-web-card">
+      <div class="card-body p-4 p-md-5">
+        <h2 class="h3">{{ cv.nom }}</h2>
+        <p class="lead">{{ cv.intro }}</p>
+        {% for heading, items in cv.sections %}
+          <section class="cv-web-section">
+            <h2>{{ heading }}</h2>
+            <ul>
+              {% for item in items %}<li>{{ item }}</li>{% endfor %}
+            </ul>
+          </section>
+        {% endfor %}
+      </div>
+    </article>
+  </main>
+{% endblock %}

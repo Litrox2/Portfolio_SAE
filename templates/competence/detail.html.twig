@@ -3,26 +3,16 @@
 {% block title %}{{ code }} — Dorian{% endblock %}
 
 {% block body %}
-  <div class="cursor" aria-hidden="true"></div>
-  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  {# Les variables code, ac et projets_associes sont préparées par CompetenceController. #}
 
-  <header class="site-header">
-    <a class="wordmark" href="{{ path('app_home') }}#accueil" aria-label="Accueil">Dorian<span>©</span></a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
-    <nav id="navigation" class="navigation" aria-label="Navigation principale">
-      <a href="{{ path('app_home') }}#accueil">Accueil</a>
-      <a href="{{ path('app_home') }}#apropos">À propos</a>
-      <a href="{{ path('app_home') }}#competences">Compétences</a>
-      <a href="{{ path('app_home') }}#contact">Contact</a>
-    </nav>
-  </header>
-
-  <main id="contenu" class="ac-page">
+  {# Contenu principal de l'apprentissage critique sélectionné dans l'URL. #}
+  <main id="main-content" class="ac-page">
     <div class="ac-topline">
-      <a class="ac-back" href="{{ path('app_home') }}#competences">← Retour aux compétences</a>
+      <a class="ac-back" href="{{ path('app_eportfolio') }}">← Retour à l’E-Portfolio</a>
       <p class="eyebrow">Portfolio <span>/</span> BUT R&amp;T <span>/</span> Compétences</p>
     </div>
 
+    {# Présente le code (AC11.01) et le titre transmis par CompetenceController. #}
     <section class="ac-hero" aria-labelledby="ac-title">
       <p class="ac-code">{{ code }}</p>
       <div class="ac-heading">
@@ -31,11 +21,24 @@
       </div>
     </section>
 
+    {# Description et liste éventuelle de projets associés générée par une boucle Twig. #}
     <section class="ac-content" aria-label="Présentation de la compétence">
       <p class="eyebrow">En bref</p>
       <div>
         <p class="ac-desc">{{ ac.description }}</p>
-        <a class="ac-more" href="{{ path('app_home') }}#competences">Voir les autres compétences <span aria-hidden="true">↗</span></a>
+        {% if illustrations is not empty %}
+          <div class="ac-illustrations" aria-label="Illustrations du diagnostic réseau">
+            {% for illustration in illustrations %}
+              <figure class="ac-illustration">
+                <a href="{{ asset('images/' ~ illustration.fichier) }}" target="_blank" rel="noopener" aria-label="Ouvrir l’illustration en grand (nouvel onglet)">
+                  <img src="{{ asset('images/' ~ illustration.fichier) }}" alt="{{ illustration.alt }}" loading="lazy">
+                </a>
+                <figcaption>{{ illustration.legende }}</figcaption>
+              </figure>
+            {% endfor %}
+          </div>
+        {% endif %}
+        <a class="ac-more" href="{{ path('app_eportfolio') }}">Voir les autres compétences <span aria-hidden="true">↗</span></a>
         {% for projet in projets_associes %}
           <aside class="ac-project">
             <p class="eyebrow">Projet associé</p>
@@ -48,28 +51,4 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <span>Dorian © {{ 'now'|date('Y') }}</span>
-    <a href="{{ path('app_home') }}#accueil">Retour en haut ↑</a>
-  </footer>
-
-  <script>
-    const menuButton = document.querySelector('.menu-toggle');
-    const navigation = document.querySelector('.navigation');
-    menuButton.addEventListener('click', () => {
-      const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
-      menuButton.setAttribute('aria-expanded', String(!isOpen));
-      navigation.classList.toggle('is-open', !isOpen);
-    });
-    navigation.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-      menuButton.setAttribute('aria-expanded', 'false');
-      navigation.classList.remove('is-open');
-    }));
-    const cursor = document.querySelector('.cursor');
-    window.addEventListener('pointermove', (event) => {
-      cursor.style.opacity = '1';
-      cursor.style.left = `${event.clientX}px`;
-      cursor.style.top = `${event.clientY}px`;
-    });
-  </script>
 {% endblock %}

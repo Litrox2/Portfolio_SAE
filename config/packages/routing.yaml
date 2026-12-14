@@ -1,3 +1,4 @@
+# URL de base utilisée pour fabriquer des liens hors d'une requête HTTP.
 framework:
     router:
         # Configure how to generate URLs in non-HTTP contexts, such as CLI commands.

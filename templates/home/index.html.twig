@@ -1,238 +1,92 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Dorian — Portfolio{% endblock %}
-{% block description %}Portfolio de Dorian, étudiant en BUT R&T à Roanne : compétences, parcours et contact.{% endblock %}
-{% block javascripts %}
-  {{ parent() }}
-  <script src="{{ asset('js/script.js') }}" defer></script>
-{% endblock %}
+{# La page d’accueil est en anglais conformément au cahier des charges. #}
+{% block language %}en{% endblock %}
+{% block title %}Dorian Coupat Capdeville — Network & Telecoms Portfolio{% endblock %}
+{% block description %}Meet Dorian, a first-year Networks and Telecommunications student. Explore projects, skills and interests.{% endblock %}
 
 {% block body %}
-  <div class="cursor" aria-hidden="true"></div>
-  <a class="skip-link" href="#contenu">Aller au contenu</a>
-
-  <header class="site-header">
-    <div class="header-brand">
-      <a class="wordmark" href="#accueil" aria-label="Accueil">Dorian<span>©</span></a>
-      <a class="header-cv" href="#cv">Mon CV <span aria-hidden="true">↘</span></a>
-    </div>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
-    <nav id="navigation" class="navigation" aria-label="Navigation principale">
-      <a href="#competences">Compétences</a>
-      <a href="#apropos">À propos</a>
-      <a href="#savoir-faire">Savoir-faire</a>
-      <a href="#cv">CV</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
-
-  <main id="contenu">
-    <section class="hero" id="accueil">
-      <p class="eyebrow"><i></i> Étudiant en BUT R&amp;T — Roanne / Lyon</p>
-      <h1>Salut,<br>moi c’est<br><em>Dorian.</em></h1>
-      <p class="hero-intro">Je construis des réseaux, des applications et des systèmes connectés qui me ressemblent.</p>
-      <a class="scroll-cue" href="#competences">Explorer mes compétences ↓</a>
-    </section>
-
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>Réseaux — Télécoms — Cybersécurité — Développement — </span>
-        <span>Réseaux — Télécoms — Cybersécurité — Développement — </span>
-        <span>Réseaux — Télécoms — Cybersécurité — Développement — </span>
-        <span>Réseaux — Télécoms — Cybersécurité — Développement — </span>
-      </div>
-    </div>
-    {% set competences = [
-      {
-        titre: 'RT1',
-        prefixe: 'AC11',
-        acs: [
-          'Maîtriser les lois fondamentales de l’électricité afin d’intervenir sur des équipements de réseaux et télécommunications',
-          'Comprendre l’architecture et les fondements des systèmes numériques, les principes du codage de l’information, des communications et de l’Internet',
-          'Configurer les fonctions de base du réseau local',
-          'Maîtriser les rôles et les principes fondamentaux des systèmes d’exploitation afin d’interagir avec ceux-ci pour la configuration et l’administration des réseaux et services fournis',
-          'Savoir identifier les dysfonctionnements du réseau local',
-          'Installer un poste client, expliquer la procédure mise en place',
-        ],
-      },
-      {
-        titre: 'RT2',
-        niveau: 'Découvrir les transmissions et la ToIP',
-        prefixe: 'AC12',
-        acs: [
-          'Mesurer et analyser les signaux',
-          'Caractériser des systèmes de transmissions élémentaires et découvrir la modélisation mathématique de leur fonctionnement',
-          'Déployer des supports de transmission',
-          'Connecter les systèmes de ToIP',
-          'Communiquer avec un tiers (client, collaborateur...) et adapter son discours et sa langue à son interlocuteur',
-        ],
-      },
-      {
-        titre: 'RT3',
-        niveau: 'S’intégrer dans un service informatique',
-        prefixe: 'AC13',
-        acs: [
-          'Utiliser un système informatique et ses outils',
-          'Lire, exécuter, corriger et modifier un programme',
-          'Traduire un algorithme, dans un langage et pour un environnement donné',
-          'Connaître l’architecture et les technologies d’un site Web',
-          'Choisir les mécanismes de gestion de données adaptés au développement de l’outil et argumenter ses choix',
-          'S’intégrer dans un environnement propice au développement et au travail collaboratif',
-        ],
-      },
-    ] %}
-
-    <section class="skills" id="competences">
-      <p class="eyebrow">01 — Compétences</p>
-      {% for comp in competences %}
-        <h3 class="ac-title">{{ comp.titre }}</h3>
-        {% if comp.niveau is defined %}<p class="ac-level">Niveau : {{ comp.niveau }}</p>{% endif %}
-        <ul class="ac-list">
-          {% for titre in comp.acs %}
-            {% set code = comp.prefixe ~ '.0' ~ loop.index %}
-            <li>
-              <a href="{{ path('ac_detail', {slug: code|lower|replace({'.': '-'})}) }}"
-                 aria-label="{{ code }} : {{ titre }}"
-                 title="{{ titre }}">
-                <strong>{{ code }}</strong>
-                <span class="ac-arrow" aria-hidden="true">↗</span>
-              </a>
-            </li>
-          {% endfor %}
-        </ul>
-      {% endfor %}
-    </section>
-
-    <section class="about" id="apropos">
-      <p class="eyebrow">02 — À propos</p>
-      <p class="about-big">Je suis en BUT Réseaux &amp; Télécommunications. Ce qui me plaît, c’est de comprendre comment les choses communiquent, puis d’en faire quelque chose d’utile et de beau.</p>
-      <div class="about-cols">
-        <p>Je travaille souvent en groupe, et j’aime ça : on apprend plus vite à plusieurs. À côté des cours, je code des applications, je bricole et je creuse les sujets qui m’intriguent, de la moto électrique aux réseaux.</p>
+  <main id="main-content">
+    <section class="home-hero container py-5" id="home">
+      <p class="eyebrow">Dorian Coupat Capdeville</p>
+      <p class="eyebrow"><i></i> BUT Networks &amp; Telecommunications · Roanne</p>
+      <h1>Hello,<br>I'm <em>Dorian.</em></h1>
+      <p class="hero-intro">I’m a first-year Networks &amp; Telecommunications student who enjoys understanding how systems communicate, then building useful things with what I learn.</p>
+      <p class="identity-line"><strong>Practical group:</strong> To be completed <span aria-hidden="true">·</span> <strong>Current focus:</strong> networks, connected devices and software</p>
+      <div class="d-flex flex-wrap gap-3 mt-4">
+        <a class="btn btn-primary" href="{{ path('app_eportfolio') }}">Explore my skills</a>
+        <a class="btn btn-outline-light" href="{{ path('app_cv') }}">View my résumé</a>
       </div>
     </section>
 
-    <section class="skills" id="savoir-faire">
-      <p class="eyebrow">03 — Savoir-faire</p>
-      <ul class="skill-list">
-        <li><span>01</span><h3>Réseaux &amp; télécoms</h3><p>Ce que j’apprends en BUT R&amp;T : connecter, configurer, comprendre.</p></li>
-        <li><span>02</span><h3>Développement d’apps</h3><p>Apps iPhone en SwiftUI, et un peu de web.</p></li>
-        <li><span>03</span><h3>Travail en équipe</h3><p>Présentations, soutenances et collaborations.</p></li>
-      </ul>
-    </section>
-
-    <section class="cv-section" id="cv" aria-labelledby="cv-title">
-      <div class="cv-heading">
-        <div>
-          <p class="eyebrow">04 — Curriculum vitæ</p>
-          <h2 id="cv-title">Mon CV<span class="dot">.</span></h2>
-        </div>
-        <a class="cv-download" href="{{ asset('images/CV_DCC.pdf') }}" target="_blank" rel="noopener">
-          Télécharger le CV en PDF <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <article class="cv-card" aria-label="Curriculum vitæ de Dorian Coupat Capdeville">
-        <header class="cv-profile-header">
-          <img class="cv-portrait" src="{{ asset('images/cv-portrait.png') }}" alt="Portrait de Dorian Coupat Capdeville" loading="lazy">
+    <section class="container py-5" aria-labelledby="learn-more-title">
+      <div class="card learn-more-card shadow-lg">
+        <div class="card-body p-4 p-md-5 d-md-flex align-items-center justify-content-between gap-4">
           <div>
-            <h3>Dorian Coupat Capdeville</h3>
-            <p>Étudiant en BUT Réseaux &amp; Télécommunications</p>
+            <p class="eyebrow mb-2">A little beyond class</p>
+            <h2 class="card-title" id="learn-more-title">For more about me</h2>
+            <p class="card-text mb-md-0">Discover the interests and practical projects that inspire me to learn about networks, electronics and connected systems.</p>
           </div>
-        </header>
-
-        <div class="cv-columns">
-          <aside class="cv-sidebar" aria-label="Coordonnées, formation et domaines de travail">
-            <section class="cv-block">
-              <h4>Contact</h4>
-              <ul class="cv-contact-list">
-                <li><a href="tel:+33766237828">+33 7 66 23 78 28</a></li>
-                <li><a href="mailto:dorianccoupat@gmail.com">dorianccoupat@gmail.com</a></li>
-                <li>IUT UJM Roanne</li>
-              </ul>
-            </section>
-            <section class="cv-block">
-              <h4>Formation</h4>
-              <div class="cv-entry">
-                <h5>BUT 1re année</h5>
-                <p>IUT Roanne — Réseaux &amp; Télécommunications</p>
-                <p>2026–2027</p>
-              </div>
-              <div class="cv-entry">
-                <h5>Animateur BAFA</h5>
-                <p>BAFA 1–3 · 2025</p>
-              </div>
-              <div class="cv-entry">
-                <h5>Formateur BAFA</h5>
-                <p>UFCV Bourgogne-Franche-Comté · 2026</p>
-              </div>
-            </section>
-            <section class="cv-block">
-              <h4>Domaines de travail</h4>
-              <ul class="cv-domain-list">
-                <li>Linux</li>
-                <li>Design web</li>
-                <li>Réseaux</li>
-                <li>Télécommunications</li>
-                <li>Programmation</li>
-                <li>Relationnel</li>
-              </ul>
-            </section>
-          </aside>
-
-          <div class="cv-main">
-            <section class="cv-block">
-              <h4>Profil</h4>
-              <p>Étudiant en 1re année de BUT Réseaux et Télécommunications à l’IUT de Roanne, je souhaite intégrer une entreprise en alternance pour ma 2e année. Fort d’une solide formation pratique en infrastructures réseaux (fibre optique, câblage cuivre) et d’une riche expérience de terrain (président de BDE, formateur et animateur BAFA), mon objectif professionnel est de rencontrer de nouvelles personnes pour découvrir de nouveaux horizons de travail, partager des expertises et améliorer continuellement mes compétences techniques et humaines.</p>
-            </section>
-
-            <section class="cv-block">
-              <h4>Expériences</h4>
-              <div class="cv-entry">
-                <h5>Président du Bureau des Étudiants</h5>
-                <p class="cv-entry-meta">2026 · IUT de Roanne — Département Réseaux &amp; Télécoms</p>
-                <p>Pilotage de l’association étudiante et coordination d’une équipe de membres actifs. Organisation d’événements d’intégration, de soirées et d’activités sportives pour une promotion d’environ 150 étudiants. Gestion administrative, budgétaire et communication auprès de l’administration et des partenaires.</p>
-              </div>
-              <div class="cv-entry">
-                <h5>Formateur &amp; animateur BAFA</h5>
-                <p class="cv-entry-meta">2026 · Organismes de jeunesse et de formation — Bourgogne-Franche-Comté</p>
-                <p>Formateur : encadrement de sessions de formation pour de futurs animateurs, transmission de méthodologies pédagogiques et évaluation des stagiaires. Animateur : encadrement de groupes de jeunes, conception et animation d’activités, gestion de la vie quotidienne et sens aigu des responsabilités.</p>
-              </div>
-              <div class="cv-entry">
-                <h5>Mécanique moto</h5>
-                <p class="cv-entry-meta">Projet personnel</p>
-                <p>Entretien, diagnostic de pannes, démontage/remontage et personnalisation esthétique. Développement de la patience, de la logique et du sens du détail.</p>
-              </div>
-              <div class="cv-entry">
-                <h5>Programmation &amp; développement web</h5>
-                <p class="cv-entry-meta">Auto-formation</p>
-                <p>Auto-formation continue, création de projets personnels et de scripts.</p>
-              </div>
-              <div class="cv-entry">
-                <h5>Interventions terrain sur matériel actif</h5>
-                <p>Interventions sur du matériel actif (switchs, routeurs, bornes Wi-Fi). Installation de matériel, configuration de postes informatiques, lancement et paramétrage d’applications, gestion des appels téléphoniques et organisation de l’emploi du temps. Première expérience en conditions réelles.</p>
-              </div>
-            </section>
-          </div>
+          <a class="btn btn-primary flex-shrink-0" href="{{ path('app_hobbies') }}">Learn more <span aria-hidden="true">↗</span></a>
         </div>
-      </article>
+      </div>
     </section>
 
-    <section class="contact" id="contact">
-      <p class="eyebrow">05 — Contact</p>
-      <h2>Une idée ?<br><em>Parlons-en.</em></h2>
-      <form id="contact-form">
-        <label for="email">dorianccoupat@gmail.com</label>
-        <div class="form-row">
-          <input id="email" name="email" type="email" placeholder="ton@email.fr" required>
-          <button class="button" type="submit">M’écrire ↗</button>
-        </div>
-        <p class="form-note" id="form-note" aria-live="polite"></p>
-      </form>
+    <section class="container py-5" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <p class="eyebrow">Selected work</p>
+        <h2 id="projects-title">Projects &amp; presentations</h2>
+      </div>
+      <div class="row g-4">
+        {% for project in projects %}
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="card h-100 project-summary-card">
+              <div class="project-symbol" aria-hidden="true">{{ project.symbol }}</div>
+              <div class="card-body d-flex flex-column">
+                <p class="eyebrow">{{ project.category }}</p>
+                <h3 class="card-title">{{ project.title }}</h3>
+                <p class="card-text">{{ project.description }}</p>
+                <a class="btn btn-outline-light mt-auto align-self-start" href="{{ path('portfolio_show', {slug: project.slug}) }}">Read about it <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+          </div>
+        {% endfor %}
+      </div>
+      <div class="existing-work mt-4">
+        <p class="eyebrow">More practical work</p>
+        <a href="{{ path('project_vehicle') }}">Arduino autonomous vehicle</a>
+        <a href="{{ path('tp_cablage_cuivre') }}">Copper cabling test</a>
+        <a href="{{ path('tp_arduino_clavier_ecran') }}">Arduino keypad and display</a>
+      </div>
+    </section>
+
+    <section class="container py-5" id="about" aria-labelledby="about-title">
+      <p class="eyebrow">A short introduction</p>
+      <h2 id="about-title">Curiosity, connections and hands-on learning.</h2>
+      <div class="about-cols">
+        <p>I study Networks and Telecommunications at the IUT of Roanne. I like figuring out how devices communicate, then turning that understanding into something useful.</p>
+        <p>I enjoy working with others and learning by doing. Outside class, I explore app development, electronics and networking projects—from copper cabling to Arduino experiments.</p>
+      </div>
+    </section>
+
+    <section class="container py-5" id="skills" aria-labelledby="skills-title">
+      <div class="section-heading">
+        <p class="eyebrow">What I’m learning</p>
+        <h2 id="skills-title">Networks, connections &amp; software</h2>
+      </div>
+      <ul class="skill-list">
+        <li><span>01</span><h3>Network administration</h3><p>Configuring local networks, IP addressing and basic troubleshooting.</p></li>
+        <li><span>02</span><h3>Connecting systems</h3><p>Understanding physical links, cabling and communication between devices.</p></li>
+        <li><span>03</span><h3>Programming</h3><p>Learning through SwiftUI, Arduino and small web projects.</p></li>
+      </ul>
+      <a class="text-link" href="{{ path('app_eportfolio') }}">See my BUT R&amp;T skills and evidence <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="container py-5 contact-cta" id="contact" aria-labelledby="contact-title">
+      <p class="eyebrow">Get in touch</p>
+      <h2 id="contact-title">Have a question<br>or an opportunity?</h2>
+      <p><a href="mailto:dorianccoupat@gmail.com">dorianccoupat@gmail.com</a></p>
+      <a class="btn btn-primary" href="{{ path('app_registration') }}">Contact form and CV download</a>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <span>Dorian © <span id="year">2026</span></span>
-    <a href="#accueil">Retour en haut ↑</a>
-  </footer>
-
 {% endblock %}

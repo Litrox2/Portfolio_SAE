@@ -4,8 +4,11 @@
 {% block description %}TP de montage Arduino avec clavier matriciel et écran OLED.{% endblock %}
 
 {% block body %}
-  <main class="project-detail">
-    <a class="project-back" href="{{ path('app_home') }}#competences">← Retour aux compétences</a>
+  {# La photo du montage est un fichier local public/images/clavierarduino.jpg. #}
+  {# Présentation et galerie du TP ; les données des captures sont fournies par ProjectController. #}
+  <main class="project-detail" id="main-content">
+    <a class="project-back" href="{{ path('app_eportfolio') }}">← Retour à l’E-Portfolio</a>
+    {# Titre et résumé éditorial du projet ; les styles associés sont .project-intro dans le CSS. #}
     <header class="project-intro">
       <p class="eyebrow">TP · Arduino · Système embarqué</p>
       <h1>Arduino, clavier et écran</h1>
@@ -16,6 +19,7 @@
       </p>
       <p class="project-tags">Arduino <span>·</span> Clavier matriciel <span>·</span> Écran OLED</p>
     </header>
+    {# La boucle produit une carte par capture ; changer fichier/titre/commentaire côté contrôleur. #}
     <section class="project-gallery" aria-label="Montage du TP Arduino avec clavier et écran">
       {% for capture in captures %}
         <article class="project-step">

@@ -1,0 +1,22 @@
+{# Informations à compléter pour l’hébergement avant toute publication publique. #}
+{% extends 'base.html.twig' %}
+{% block title %}Mentions légales — Dorian{% endblock %}
+{% block description %}Mentions légales et informations de contact du portfolio de Dorian Coupat Capdeville.{% endblock %}
+
+{% block body %}
+  <main class="page-shell container legal-page" id="main-content">
+    <a class="page-back" href="{{ path('app_home') }}">← Retour à l’accueil</a>
+    <header class="page-intro"><p class="eyebrow">Informations</p><h1>Mentions légales</h1></header>
+    <section class="card"><div class="card-body p-4 p-md-5">
+      <h2 class="h4">Éditeur</h2>
+      <p>Ce portfolio est un projet pédagogique réalisé par Dorian Coupat Capdeville, étudiant en BUT Réseaux et Télécommunications à l’IUT de Roanne.</p>
+      <h2 class="h4 mt-4">Contact</h2>
+      <p><a href="mailto:dorianccoupat@gmail.com">dorianccoupat@gmail.com</a></p>
+      <h2 class="h4 mt-4">Images et contenus</h2>
+      <p>Les photos présentées dans les galeries sont des captures ou photos de projets et travaux pratiques. Le visuel Rocket League a été fourni avec les fichiers du portfolio et reste la propriété de son titulaire de droits. Toute reproduction, même partielle, est interdite sans autorisation.</p>
+      <h2 class="h4 mt-4">Données du formulaire</h2>
+      <p>Le formulaire ne transmet ni ne conserve les réponses dans une base de données. La session du navigateur sert uniquement à ouvrir les liens de téléchargement du CV.</p>
+      <p>Hébergeur : à compléter avant mise en ligne publique.</p>
+    </div></section>
+  </main>
+{% endblock %}

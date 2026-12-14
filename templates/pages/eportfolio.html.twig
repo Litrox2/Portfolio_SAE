@@ -1,0 +1,56 @@
+{# Les compétences, niveaux provisoires, preuves et analyses arrivent du contrôleur. #}
+{% extends 'base.html.twig' %}
+{% block title %}E-Portfolio de compétences — Dorian{% endblock %}
+{% block description %}E-Portfolio des apprentissages critiques du BUT Réseaux et Télécommunications : preuves, autoévaluation et analyse réflexive.{% endblock %}
+
+{% block body %}
+  <main class="page-shell container" id="main-content">
+    <a class="page-back" href="{{ path('app_home') }}">← Retour à l’accueil</a>
+    <header class="page-intro">
+      <p class="eyebrow">BUT Réseaux &amp; Télécommunications · Première année</p>
+      <h1>E-Portfolio de compétences</h1>
+      <p>Les niveaux ci-dessous sont des autoévaluations de départ. Je les ajusterai avec l’avancement des apprentissages et les retours des enseignants.</p>
+    </header>
+    <div class="eportfolio-list">
+      {% for competence in competences %}
+        <article class="card eportfolio-card">
+          <div class="card-body p-4 p-md-5">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+              <div><p class="eyebrow">{{ competence.code }}</p><h2 class="card-title">{{ competence.title }}</h2></div>
+              <span class="badge text-bg-info competence-level">{{ competence.level }}</span>
+            </div>
+            <div class="level-track" role="img" aria-label="Niveau en progression, autoévaluation à confirmer"><span></span></div>
+            <h3 class="h5 mt-4">Apprentissages critiques associés</h3>
+            <ul class="ac-learning-list">
+              {% for ac in competence.acs %}
+                <li><a href="{{ path('ac_detail', {slug: ac.slug}) }}"><strong>{{ ac.code }}</strong> — {{ ac.title }}</a></li>
+              {% endfor %}
+            </ul>
+            <h3 class="h5 mt-4">Analyse réflexive</h3>
+            <p class="card-text">{{ competence.reflection }}</p>
+            <h3 class="h5 mt-4">Preuves</h3>
+            <ul class="proof-list">
+              {% for proof in competence.proofs %}
+                <li>
+                  {% if proof.route is defined %}
+                    <a href="{{ path(proof.route, proof.params|default({})) }}">{{ proof.label }} <span aria-hidden="true">↗</span></a>
+                  {% else %}
+                    <a href="{{ asset('images/' ~ proof.asset) }}" target="_blank" rel="noopener">{{ proof.label }} <span aria-hidden="true">↗</span></a>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+    <section class="card connecter-card mt-5">
+      <div class="card-body p-4 p-md-5">
+        <p class="eyebrow">Réalisation conservée</p>
+        <h2 class="card-title">Compétence « Connecter »</h2>
+        <p class="card-text">Soutenance de groupe de dix minutes sur la compétence « Connecter », présentée à des étudiants de première année.</p>
+        <a class="btn btn-outline-light" href="{{ path('portfolio_show', {slug: 'connecter'}) }}">Voir la présentation</a>
+      </div>
+    </section>
+  </main>
+{% endblock %}

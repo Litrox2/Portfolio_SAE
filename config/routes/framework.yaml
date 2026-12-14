@@ -1,3 +1,4 @@
+# Route de page d'erreur Symfony, uniquement active dans l'environnement de développement.
 when@dev:
     _errors:
         resource: '@FrameworkBundle/Resources/config/routing/errors.php'

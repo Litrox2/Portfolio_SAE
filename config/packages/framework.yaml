@@ -1,4 +1,5 @@
-# see https://symfony.com/doc/current/reference/configuration/framework.html
+# Réglages Symfony généraux : secret de session, sessions et mode de test.
+# Documentation : https://symfony.com/doc/7.4/reference/configuration/framework.html
 framework:
     secret: '%env(APP_SECRET)%'
 

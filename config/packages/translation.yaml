@@ -1,3 +1,4 @@
+# Langue par défaut et emplacement des fichiers de traduction de l'application.
 framework:
     default_locale: en
     translator:

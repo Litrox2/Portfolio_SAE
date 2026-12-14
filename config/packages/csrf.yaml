@@ -1,4 +1,4 @@
-# Enable stateless CSRF protection for forms and logins/logouts
+# Protège les formulaires et les routes de sécurité avec des jetons CSRF sans état.
 framework:
     form:
         csrf_protection:

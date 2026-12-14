@@ -1,4 +1,4 @@
-# Accept the CSRF token sent in a header, as Turbo form submissions do
+# Permet aux formulaires Turbo d'envoyer leur jeton CSRF dans un en-tête HTTP.
 framework:
     csrf_protection:
         check_header: true

@@ -1,3 +1,5 @@
+// Contrôleur CSRF fourni par Symfony UX : ajoute un jeton aux formulaires compatibles Turbo.
+// Ce fichier n'envoie pas de données vers un service externe ; le jeton est géré dans le navigateur.
 const nameCheck = /^[-_a-zA-Z0-9]{4,22}$/;
 const tokenCheck = /^[-_/+a-zA-Z0-9]{24,}$/;
 

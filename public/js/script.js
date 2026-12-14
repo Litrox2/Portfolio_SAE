@@ -1,3 +1,5 @@
+// Interactions de l'application Symfony : menu, pointeur, formulaire mailto et ancres.
+// Les contenus principaux viennent des templates et contrôleurs ; aucun service distant n'est appelé ici.
 const contactEmail = "dorianccoupat@gmail.com";
 
 const menuButton = document.querySelector(".menu-toggle");
@@ -14,13 +16,7 @@ navigation.querySelectorAll("a").forEach((link) =>
     }),
 );
 
-const cursor = document.querySelector(".cursor");
-window.addEventListener("pointermove", (event) => {
-    cursor.style.opacity = "1";
-    cursor.style.left = `${event.clientX}px`;
-    cursor.style.top = `${event.clientY}px`;
-});
-
+// Le formulaire ouvre l'application mail du visiteur ; le serveur ne stocke pas le message.
 document.querySelector("#contact-form").addEventListener("submit", (event) => {
     event.preventDefault();
     const sender = document.querySelector("#email").value.trim();
@@ -31,6 +27,7 @@ document.querySelector("#contact-form").addEventListener("submit", (event) => {
     window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
 });
 
+// Année automatique et défilement doux ; respecte le réglage d'accessibilité du navigateur.
 document.querySelector("#year").textContent = new Date().getFullYear();
 const reduceMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",

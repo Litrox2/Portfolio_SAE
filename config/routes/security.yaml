@@ -1,3 +1,4 @@
+# Route de déconnexion ajoutée par SecurityBundle ; elle n'a pas de contrôleur applicatif dédié.
 _security_logout:
     resource: security.route_loader.logout
     type: service

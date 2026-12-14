@@ -1,3 +1,4 @@
+// Initialise Stimulus et découvre les contrôleurs décrits dans assets/controllers.json.
 import { startStimulusApp } from '@symfony/stimulus-bundle';
 
 const app = startStimulusApp();

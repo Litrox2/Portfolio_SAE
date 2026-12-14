@@ -1,3 +1,4 @@
+# Transporte les e-mails via MAILER_DSN ; en dev, .env définit le transport nul.
 framework:
     mailer:
         dsn: '%env(MAILER_DSN)%'

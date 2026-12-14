@@ -1,3 +1,4 @@
+// Contrôleur d'exemple généré par Symfony UX ; aucun template actuel ne l'utilise.
 import { Controller } from '@hotwired/stimulus';
 
 /*

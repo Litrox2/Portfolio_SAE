@@ -8,9 +8,12 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class ProjectController extends AbstractController
 {
+    // Chaque méthode associe une URL à un template et lui transmet les légendes des images.
+    // Les légendes sont écrites ici ; les images correspondantes se trouvent dans public/images/.
     #[Route('/projets/voiture-autonome-arduino', name: 'project_vehicle')]
     public function vehicle(): Response
     {
+        // Tableau de données : ajouter une entrée pour ajouter une capture à la galerie Twig.
         return $this->render('projects/vehicle.html.twig', [
             'captures' => [
                 [
@@ -45,6 +48,7 @@ final class ProjectController extends AbstractController
     #[Route('/tp/cablage-cuivre', name: 'tp_cablage_cuivre')]
     public function copperWiring(): Response
     {
+        // Les noms de fichiers doivent correspondre aux images présentes dans public/images/.
         return $this->render('projects/tp-cablage-cuivre.html.twig', [
             'captures' => [
                 [
@@ -64,6 +68,7 @@ final class ProjectController extends AbstractController
     #[Route('/tp/arduino-clavier-ecran', name: 'tp_arduino_clavier_ecran')]
     public function arduinoKeypadDisplay(): Response
     {
+        // Le même format de données est utilisé par le template des autres projets.
         return $this->render('projects/tp-arduino-clavier-ecran.html.twig', [
             'captures' => [
                 [

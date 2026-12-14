@@ -1,5 +1,5 @@
 /*
- * projets.js — liste des projets affichés dans la section « Projets ».
+ * Données héritées de la version statique ; les templates Symfony actuels ne chargent pas ce fichier.
  *
  * Pour ajouter un projet : copie un bloc { ... } ci-dessous et modifie-le.
  * Les fichiers (images) se trouvent dans le dossier public/ de Symfony :
@@ -12,6 +12,7 @@
  * Si une image est introuvable, le site affiche « Aperçu à venir » sans planter.
  */
 window.PROJETS = [
+    // Chaque objet décrit une carte et sa fenêtre : chemins relatifs à public/.
     {
         titre: "App Notes & Devoirs", // titre affiché
         categorie: "App iPhone · SwiftUI", // type de projet
@@ -24,6 +25,7 @@ window.PROJETS = [
         lien: "", // lien externe (laisser vide pour le masquer)
     },
     {
+        // Présentation de la moto électrique réalisée dans le cadre d'un travail de groupe.
         titre: "Stark Varg",
         categorie: "Présentation · BUT R&T",
         annee: "2026",
@@ -35,6 +37,7 @@ window.PROJETS = [
         lien: "",
     },
     {
+        // Projet de soutenance sur la compétence « Connecter ».
         titre: "Compétence « Connecter »",
         categorie: "Soutenance · BUT R&T",
         annee: "2026",

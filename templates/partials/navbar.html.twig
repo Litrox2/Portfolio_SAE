@@ -1,0 +1,25 @@
+{# Barre de navigation réutilisée sur toutes les pages. #}
+{% set home_page = app.request.attributes.get('_route') == 'app_home' %}
+<header class="site-header">
+  <a class="wordmark" href="{{ path('app_home') }}" aria-label="Portfolio de Dorian">Dorian<span>©</span></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">
+    <span class="visually-hidden">{{ home_page ? 'Open navigation menu' : 'Ouvrir le menu de navigation' }}</span>
+    <span aria-hidden="true">☰</span>
+  </button>
+  <nav id="main-navigation" class="navigation" aria-label="{{ home_page ? 'Main navigation' : 'Navigation principale' }}">
+    {% if home_page %}
+      <a href="{{ path('app_home') }}#projects">Projects</a>
+      <a href="{{ path('app_eportfolio') }}">Skills</a>
+      <a href="{{ path('app_hobbies') }}">About me</a>
+      <a href="{{ path('app_cv') }}">Résumé</a>
+      <a href="{{ path('app_registration') }}">Contact</a>
+    {% else %}
+      <a href="{{ path('app_home') }}">Accueil</a>
+      <a href="{{ path('app_eportfolio') }}">E-Portfolio</a>
+      <a href="{{ path('app_hobbies') }}">Loisirs</a>
+      <a href="{{ path('app_cv') }}">CV</a>
+      <a href="{{ path('app_registration') }}">Contact</a>
+    {% endif %}
+  </nav>
+  <button class="theme-toggle" type="button" aria-pressed="false" aria-label="{{ home_page ? 'Switch to light theme' : 'Activer le thème clair' }}">{{ home_page ? 'Light theme' : 'Thème clair' }}</button>
+</header>

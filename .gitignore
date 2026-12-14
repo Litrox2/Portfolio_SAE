@@ -1,5 +1,6 @@
 
 ###> symfony/framework-bundle ###
+# Secrets, caches, dépendances installées et fichiers compilés : ils ne sont pas versionnés.
 /.env.local
 /.env.local.php
 /.env.*.local

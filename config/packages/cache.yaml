@@ -1,3 +1,4 @@
+# Les pools par défaut sont stockés sur disque ; caches Doctrine supplémentaires en production.
 framework:
     cache:
         # Unique name of your app: used to compute stable namespaces for cache keys.

@@ -1,0 +1,40 @@
+{# Symfony rend les champs, les erreurs de validation et le jeton CSRF du FormType. #}
+{% extends 'base.html.twig' %}
+{% block title %}Contact et téléchargement du CV — Dorian{% endblock %}
+{% block description %}Formulaire de contact avec validation et accès temporaire au téléchargement du CV de Dorian.{% endblock %}
+
+{% block body %}
+  {% form_theme form 'bootstrap_5_layout.html.twig' %}
+  <main class="page-shell container" id="main-content">
+    <a class="page-back" href="{{ path('app_home') }}">← Retour à l’accueil</a>
+    <header class="page-intro">
+      <p class="eyebrow">Contact</p>
+      <h1>Échanger et consulter mon CV</h1>
+      <p>Les champs sont nécessaires pour accéder au CV. Les informations sont utilisées uniquement pendant cette session et ne sont pas enregistrées dans une base de données.</p>
+    </header>
+
+    {% if success %}
+      <div class="alert alert-success" role="status">
+        Le formulaire a été validé. Vous pouvez maintenant télécharger le CV.
+      </div>
+      <div class="d-flex flex-wrap gap-3 mb-4">
+        <a class="btn btn-primary" href="{{ path('app_cv_download', {format: 'pdf'}) }}">Télécharger le CV en PDF</a>
+        <a class="btn btn-outline-light" href="{{ path('app_cv_download', {format: 'docx'}) }}">Télécharger le CV en DOCX</a>
+        <a class="btn btn-outline-light" href="{{ path('app_cv') }}">Voir le CV en ligne</a>
+      </div>
+    {% else %}
+      <section class="card registration-card">
+        <div class="card-body p-4 p-md-5">
+          {{ form_start(form, {attr: {class: 'registration-form'}}) }}
+            {{ form_row(form.nom, {row_attr: {class: 'mb-3'}}) }}
+            {{ form_row(form.prenom, {row_attr: {class: 'mb-3'}}) }}
+            {{ form_row(form.email, {row_attr: {class: 'mb-3'}}) }}
+            {{ form_row(form.organisation, {row_attr: {class: 'mb-3'}}) }}
+            {{ form_row(form.message, {row_attr: {class: 'mb-3'}}) }}
+            {{ form_row(form.submit, {attr: {class: 'btn btn-primary'}}) }}
+          {{ form_end(form) }}
+        </div>
+      </section>
+    {% endif %}
+  </main>
+{% endblock %}
