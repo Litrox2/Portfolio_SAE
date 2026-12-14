@@ -7,8 +7,8 @@ Portfolio personnel réalisé avec Symfony 7.4, PHP 8.2 ou supérieur (versions 
 Prérequis : PHP 8.2 ou supérieur, Composer et Symfony CLI. Le fichier `.php-version` demande à Symfony CLI d’utiliser n’importe quelle version PHP 8.x disponible ; Composer vérifie ensuite qu’elle est au minimum en 8.2.
 
 ```sh
-git clone <url-du-depot>
-cd Protfolio_Dorian
+git clone https://github.com/Litrox2/Portfolio_SAE.git
+cd Portfolio_SAE
 composer install
 symfony server:start
 ```
@@ -43,12 +43,12 @@ Après validation du formulaire, les routes `/cv/telecharger/pdf` et `/cv/telech
 
 Les détails des projets App Notes & Devoirs, Stark Varg et « Connecter » sont affichés par la route `/realisations/{slug}`. Les deux présentations PDF associées se trouvent dans `public/images/` :
 
-- `STARK FUTURE · RÉVOLUTION CONNECTÉE.pdf` — support du sujet Stark Varg.
+- `stark-future-revolution-connectee.pdf` — support du sujet Stark Varg.
 - `PPP LIVRABLE.pdf` — présentation du PPP autour de la compétence « Connecter ».
 
 Les fiches Stark Varg et Connecter affichent un lien d’ouverture/téléchargement et un aperçu intégré. Celui-ci utilise presque toute la largeur de la fenêtre pour faciliter la lecture. Pour remplacer un document, conserve son nom de fichier ou mets à jour la clé `pdf` de la réalisation correspondante dans `src/Controller/PortfolioController.php`.
 
-La galerie `/loisirs` comprend aussi `public/images/rocket_league.jpg`, avec un texte alternatif et un crédit dans la page. Les autres visuels de cette galerie sont des photos ou captures de projets et de travaux pratiques.
+La galerie `/loisirs` contient des photos personnelles de travaux pratiques et un emplacement pour une image de jeux vidéo. Ajoute une image sous licence libre ou autorisant la réutilisation, puis renseigne son crédit avant publication.
 
 ## Organisation du code
 
@@ -66,4 +66,4 @@ La galerie `/loisirs` comprend aussi `public/images/rocket_league.jpg`, avec un 
 
 Compléter le groupe TP dans `src/Service/CvContentProvider.php` et les textes fictifs/à confirmer du CV. Vérifier chaque expérience et chaque niveau d’autoévaluation de `src/Controller/PortfolioController.php`. Ajouter une photo personnelle libre d’utilisation si une illustration supplémentaire est souhaitée ; indiquer son crédit dans la page concernée et le pied de page. Compléter le nom de l’hébergeur dans `templates/pages/legal.html.twig` avant publication.
 
-Les photos et captures de travaux personnels et de TP sont créditées à Dorian Coupat Capdeville. Le visuel Rocket League a été fourni avec les fichiers du portfolio ; il demeure la propriété de son titulaire de droits. Aucune autre image externe n’est intégrée.
+Les photos et captures de travaux personnels et de TP sont créditées à Dorian Coupat Capdeville. L’emplacement de jeux vidéo est un placeholder et doit recevoir une image réutilisable avec son crédit avant publication.

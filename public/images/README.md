@@ -4,8 +4,8 @@ Tous les visuels sont servis localement depuis `public/images/` avec `asset('ima
 
 | Fichier | Origine et usage |
 | --- | --- |
-| `CV_DCC.pdf` | Copie du CV fourni dans le dossier parent du projet. Le lien de téléchargement de la section CV pointe vers ce PDF. |
-| `cv-portrait.png` | Recadrage du portrait intégré dans `CV_DCC.pdf`, utilisé dans le CV HTML de `templates/home/index.html.twig`. |
+| `CV_DCC.pdf` | Ancienne copie du CV conservée dans le dossier ; elle n’est référencée par aucune route ou template. Vérifier son contenu personnel avant toute publication ou suppression. |
+| `cv-portrait.png` | Portrait local conservé dans le dossier ; il n’est pas actuellement affiché dans les templates. |
 | `IMG_1970.PNG` à `IMG_1974.PNG` | Captures locales fournies avec le projet, utilisées pour illustrer l'application de la voiture Arduino. Leurs titres et textes sont dans `src/Controller/ProjectController.php`. |
 | `IMG_1975.PNG`, `IMG_1977.PNG` | Fichiers locaux conservés dans le dossier, mais non référencés actuellement par les templates ou contrôleurs. |
 | `cablagecuivre.jpg` | Version web locale de la photo HEIC `cablagecuivre.HEIC` présente dans le dossier parent ; affichée dans la page du TP cuivre. |

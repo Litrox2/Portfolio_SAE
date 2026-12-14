@@ -993,6 +993,7 @@ body { background: var(--bg); color: var(--fg); }
 .page-intro > p:last-child { max-width: 760px; color: var(--muted); font-size: 18px; line-height: 1.75; }
 .hobby-card, .eportfolio-card, .registration-card, .cv-web-card, .legal-page .card, .project-writeup .card { border-color: var(--line); }
 .hobby-card img { width: 100%; height: 340px; object-fit: cover; background: #101b2c; }
+.hobby-image-placeholder { min-height: 340px; display: grid; place-content: center; gap: 8px; padding: 24px; background: #182638; color: var(--fg); text-align: center; font: 500 1rem var(--mono); }
 .hobby-card .card-text, .eportfolio-card .card-text { color: var(--muted); line-height: 1.75; }
 .image-credit { margin-top: 28px; color: var(--muted); font-size: 13px; }
 .cv-page-header { display: flex; justify-content: space-between; align-items: end; gap: 24px; max-width: none; }
@@ -1043,6 +1044,7 @@ body { background: var(--bg); color: var(--fg); }
   .ac-learning-list { grid-template-columns: 1fr; }
   .site-footer { flex-direction: column; }
   .hobby-card img { height: 260px; }
+  .hobby-image-placeholder { min-height: 260px; }
 }
 @media (max-width: 600px) {
   .project-writeup-has-pdf { width: 100% !important; }

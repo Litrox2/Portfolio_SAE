@@ -15,7 +15,12 @@
       {% for image in gallery %}
         <div class="col-12 col-md-6">
           <figure class="card h-100 hobby-card">
-            <img class="card-img-top" src="{{ asset('images/' ~ image.file) }}" alt="{{ image.alt }}" loading="lazy">
+            {% if image.file is defined %}
+              <img class="card-img-top" src="{{ asset('images/' ~ image.file) }}" alt="{{ image.alt }}" loading="lazy">
+            {% else %}
+              {# Emplacement provisoire : ajouter une image dont la licence autorise cet usage. #}
+              <div class="hobby-image-placeholder" role="img" aria-label="Image de jeux vidéo à ajouter">Image à ajouter<br>Jeux vidéo</div>
+            {% endif %}
             <figcaption class="card-body">
               <h2 class="h4 card-title">{{ image.title }}</h2>
               <p class="card-text">{{ image.text }}</p>
@@ -25,6 +30,6 @@
         </div>
       {% endfor %}
     </div>
-    <p class="image-credit">Image credits: personal photos made during projects and coursework; the Rocket League artwork was supplied with the portfolio files and remains the property of its respective rights holder.</p>
+    <p class="image-credit">Image credits: personal photos made during projects and coursework. The video games image is a placeholder; add a royalty-free image and credit its source here.</p>
   </main>
 {% endblock %}
