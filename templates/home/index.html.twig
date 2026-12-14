@@ -39,13 +39,31 @@
       </div>
       <div class="row g-4">
         {% for project in projects %}
-          <div class="col-12 col-md-6 col-lg-4">
+          <div class="{{ project.screenshots is defined ? 'col-12' : 'col-12 col-md-6 col-lg-4' }}">
             <article class="card h-100 project-summary-card">
               <div class="project-symbol" aria-hidden="true">{{ project.symbol }}</div>
               <div class="card-body d-flex flex-column">
                 <p class="eyebrow">{{ project.category }}</p>
                 <h3 class="card-title">{{ project.title }}</h3>
                 <p class="card-text">{{ project.description }}</p>
+                {% if project.screenshots is defined %}
+                  <section class="project-screenshot-gallery" aria-labelledby="app-screenshots-title">
+                    <h4 class="h5" id="app-screenshots-title">App walkthrough</h4>
+                    <div class="project-screenshot-grid">
+                      {% for screenshot in project.screenshots %}
+                        <figure class="project-screenshot">
+                          <a href="{{ asset('images/' ~ screenshot.file) }}" target="_blank" rel="noopener" aria-label="Open {{ screenshot.title }} screenshot at full size">
+                            <img src="{{ asset('images/' ~ screenshot.file) }}" alt="{{ screenshot.title }} screen from App Notes &amp; Devoirs" loading="lazy">
+                          </a>
+                          <figcaption>
+                            <h5>{{ screenshot.title }}</h5>
+                            <p>{{ screenshot.description }}</p>
+                          </figcaption>
+                        </figure>
+                      {% endfor %}
+                    </div>
+                  </section>
+                {% endif %}
                 <a class="btn btn-outline-light mt-auto align-self-start" href="{{ path('portfolio_show', {slug: project.slug}) }}">Read about it <span aria-hidden="true">↗</span></a>
               </div>
             </article>
