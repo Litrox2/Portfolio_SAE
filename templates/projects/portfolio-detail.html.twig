@@ -21,6 +21,28 @@
         <p class="text-secondary">Projet documenté à partir de sa description et de ses éléments disponibles dans le portfolio.</p>
       {% endif %}
     </div></section>
+    {% if project.screenshots is defined %}
+      <section class="card project-screenshots-card mt-4" aria-labelledby="project-screenshots-title">
+        <div class="card-body p-4 p-md-5">
+          <p class="eyebrow">Aperçu de l’application</p>
+          <h2 class="h3" id="project-screenshots-title">Les écrans de l’application</h2>
+          <p class="card-text">Ces captures présentent les fonctions de l’application, de l’organisation des devoirs à la prise de notes.</p>
+          <div class="project-screenshot-grid">
+            {% for screenshot in project.screenshots %}
+              <figure class="project-screenshot">
+                <a href="{{ asset('images/' ~ screenshot.file) }}" target="_blank" rel="noopener" aria-label="Ouvrir la capture « {{ screenshot.title }} » en grand format">
+                  <img src="{{ asset('images/' ~ screenshot.file) }}" alt="Écran « {{ screenshot.title }} » de l’application Notes et Devoirs" loading="lazy">
+                </a>
+                <figcaption>
+                  <h3>{{ screenshot.title }}</h3>
+                  <p>{{ screenshot.description }}</p>
+                </figcaption>
+              </figure>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+    {% endif %}
     {% if project.pdf is defined %}
       <section class="card project-document-card mt-4" aria-labelledby="project-document-title">
         <div class="card-body p-4 p-md-5">

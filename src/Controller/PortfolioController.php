@@ -195,7 +195,20 @@ final class PortfolioController extends AbstractController
     {
         // Les trois réalisations héritées de l’ancien portfolio restent présentées sur le site Symfony.
         $projects = [
-            'app-notes-devoirs' => ['title' => 'App Notes & Devoirs', 'category' => 'Application iPhone · SwiftUI', 'description' => 'Une application iPhone pour organiser les notes et les devoirs, avec tri par date, niveau d’importance et widget sur l’écran verrouillé.', 'reflection' => 'Ce projet personnel me fait travailler la conception d’interface, la structuration des données et la hiérarchisation des informations.'],
+            'app-notes-devoirs' => [
+                'title' => 'App Notes & Devoirs',
+                'category' => 'Application iPhone · SwiftUI',
+                'description' => 'Une application iPhone pour organiser les notes et les devoirs, avec tri par date, niveau d’importance et widget sur l’écran verrouillé.',
+                'reflection' => 'Ce projet personnel me fait travailler la conception d’interface, la structuration des données et la hiérarchisation des informations.',
+                'screenshots' => [
+                    ['file' => 'APP1.png', 'title' => 'Vue d’ensemble', 'description' => 'Le tableau de bord rassemble les devoirs, l’agenda, la liste de courses, le budget et les notes rapides.'],
+                    ['file' => 'APP2.png', 'title' => 'Devoirs', 'description' => 'Ajout et suivi des devoirs avec la matière, le travail à faire et la date limite.'],
+                    ['file' => 'APP3.png', 'title' => 'Agenda', 'description' => 'Les devoirs à venir sont réunis dans un agenda qui peut être trié pour planifier la semaine.'],
+                    ['file' => 'APP4.png', 'title' => 'Liste de courses', 'description' => 'Une liste simple pour noter les articles à acheter et la tenir à jour.'],
+                    ['file' => 'APP5.png', 'title' => 'Budget', 'description' => 'Saisie des entrées et dépenses, ajout d’une note et calcul du solde actuel.'],
+                    ['file' => 'APP6.png', 'title' => 'Notes rapides', 'description' => 'Création de rappels avec un titre et un contenu, puis suppression lorsqu’ils ne sont plus utiles.'],
+                ],
+            ],
             'stark-varg' => ['title' => 'Stark Varg', 'category' => 'Présentation · BUT R&T', 'description' => 'Présentation de groupe sur la moto électrique Stark Varg, son évolution technologique et la place de l’informatique dans son fonctionnement.', 'reflection' => 'La recherche et la présentation m’ont appris à relier un objet concret aux systèmes numériques et à expliquer des choix techniques à l’oral.', 'pdf' => 'stark-future-revolution-connectee.pdf', 'document_title' => 'Stark Future — Révolution connectée'],
             'connecter' => ['title' => 'Compétence « Connecter »', 'category' => 'PPP · BUT R&T', 'description' => 'Présentation du PPP autour de la compétence « Connecter », réalisée en groupe dans le cadre du BUT Réseaux & Télécommunications.', 'reflection' => 'Cette présentation m’a entraîné à organiser un propos technique, à répartir les prises de parole et à adapter le niveau d’explication au public.', 'pdf' => 'PPP LIVRABLE.pdf', 'document_title' => 'Présentation du PPP — Compétence Connecter'],
         ];
